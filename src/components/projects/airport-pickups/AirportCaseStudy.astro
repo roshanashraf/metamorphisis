@@ -7,8 +7,9 @@ import ScreenRail from '../../case/ScreenRail.astro';
 import CaseNext from '../../case/CaseNext.astro';
 import PickupNumbersScrolly from './PickupNumbersScrolly.astro';
 import PickupCancellationWhy from './PickupCancellationWhy.astro';
-import FlightTouchpointFlow from './FlightTouchpointFlow.astro';
+import PickupBeforeFlow from './PickupBeforeFlow.astro';
 import FlightInfoCollectionFlow from './FlightInfoCollectionFlow.astro';
+import FlightTouchpointFlow from './FlightTouchpointFlow.astro';
 import flow01 from '../../../assets/projects/airport-pickups/flow-01-cab-search-empty.png';
 import flow02 from '../../../assets/projects/airport-pickups/flow-02-pickup-suggestions.png';
 import flow03 from '../../../assets/projects/airport-pickups/flow-03-terminal-search.png';
@@ -33,6 +34,13 @@ import review07 from '../../../assets/projects/airport-pickups/review-07-choose-
 import review08 from '../../../assets/projects/airport-pickups/review-08-choose-adding.png';
 import review09 from '../../../assets/projects/airport-pickups/review-09-prefill-add.png';
 import webReview from '../../../assets/projects/airport-pickups/web-review-flight-tracked.jpg';
+import post01 from '../../../assets/projects/airport-pickups/post-01-booking-confirmed-ontime.png';
+import post02 from '../../../assets/projects/airport-pickups/post-02-booking-confirmed-flight-linked.png';
+import post03 from '../../../assets/projects/airport-pickups/post-03-booking-delayed-pickup-updated.png';
+import post04 from '../../../assets/projects/airport-pickups/post-04-driver-assigned-delayed.png';
+import post05 from '../../../assets/projects/airport-pickups/post-05-driver-arrived.png';
+import post06 from '../../../assets/projects/airport-pickups/post-06-driver-at-pickup-map.png';
+import post07 from '../../../assets/projects/airport-pickups/post-07-in-trip-flight-tracked.jpg';
 
 interface NextProject {
   href: string;
@@ -47,42 +55,53 @@ interface Props {
 
 const { year, role, next } = Astro.props;
 
-const guideDefault = 'The cab had a time. The flight did not.';
+const guideDefault = 'Connect the flight so pickup can follow landing—not the time picked at search.';
 
 const sections = [
   { id: 'pickups', label: 'Better airport pickups' },
-  { id: 'flow', label: 'How booking worked before' },
-  { id: 'numbers', label: 'People were cancelling' },
-  { id: 'open', label: 'Flight vs cab timing' },
-  { id: 'move', label: 'We already track the flight.' },
-  { id: 'touchpoint', label: 'Where should we collect flight details?' },
-  { id: 'on-booking', label: 'Highlight Flight Tracked Cab on the listing' },
+  { id: 'numbers', label: '20 not completed' },
+  { id: 'flow', label: 'Fixed pickup time, no flight' },
+  { id: 'open', label: 'Sync pickup to landing' },
+  { id: 'on-booking', label: 'Explain on the cab list' },
   { id: 'flight-info', label: 'Flight info collection' },
-  { id: 'post-booking', label: 'Post booking experience' },
-  { id: 'web', label: 'Same ask on web before you pay' },
-  { id: 'close', label: 'The booking follows the flight' },
+  { id: 'post-booking', label: 'After booking' },
+  { id: 'web', label: 'On web' },
+  { id: 'close', label: 'What happened next' },
 ];
 
-const flowScreens = [
+const flowKeyScreens = [
+  {
+    src: flow07,
+    alt: 'Bottom sheet to choose trip start date and time on a scroll picker.',
+    caption: 'Pick pickup time.',
+  },
+  {
+    src: flow12,
+    alt: 'Review ride screen with trip time, inclusions, and payment options.',
+    caption: 'Review—no flight linked.',
+  },
+];
+
+const flowFullScreens = [
   {
     src: flow01,
     alt: 'Cab search on Airport Transfers with empty from and to fields.',
-    caption: 'Airport transfers—search with no flight on the form.',
+    caption: 'Search with no flight on the form.',
   },
   {
     src: flow02,
     alt: 'Location search with favorites and suggested places for the pickup.',
-    caption: 'Pick the airport—favorites and search.',
+    caption: 'Pick the airport.',
   },
   {
     src: flow03,
     alt: 'Search results listing airport terminals while typing.',
-    caption: 'Terminal search results.',
+    caption: 'Terminal search.',
   },
   {
     src: flow04,
     alt: 'Drop-off search with terminal already set as the from address.',
-    caption: 'Pick drop-off—with terminal fixed as from.',
+    caption: 'Pick drop-off.',
   },
   {
     src: flow05,
@@ -92,17 +111,17 @@ const flowScreens = [
   {
     src: flow06,
     alt: 'Cab search with route filled and a trip start date and time.',
-    caption: 'Route set—trip start is already on the search.',
+    caption: 'Route and trip start on search.',
   },
   {
     src: flow07,
     alt: 'Bottom sheet to choose trip start date and time on a scroll picker.',
-    caption: 'Pickup time—you choose when the cab should arrive.',
+    caption: 'Pick pickup time.',
   },
   {
     src: flow08,
     alt: 'Cab search ready to submit with from, to, and trip start filled.',
-    caption: 'Search—time locked in before results.',
+    caption: 'Ready to search.',
   },
   {
     src: flow09,
@@ -112,17 +131,17 @@ const flowScreens = [
   {
     src: flow10,
     alt: 'Flat list of available cabs with prices.',
-    caption: 'Cab list—flat view.',
+    caption: 'Cab list.',
   },
   {
     src: flow11,
     alt: 'Cab results grouped by hatchback, sedan, and SUV.',
-    caption: 'Cab list—by category.',
+    caption: 'Cab list by category.',
   },
   {
     src: flow12,
     alt: 'Review ride screen with trip time, inclusions, and payment options.',
-    caption: 'Review and pay—still no flight on the booking.',
+    caption: 'Review—no flight linked.',
   },
 ];
 
@@ -130,30 +149,12 @@ const bookingScreens = [
   {
     src: bookingListingUsp,
     alt: 'Cab list with a Flight Tracked Cab banner above the vehicles.',
-    caption: 'Listing—Flight Tracked Cab as the USP above the cabs.',
+    caption: 'Flight tracking on the list.',
   },
   {
     src: bookingFlightBottomSheet,
     alt: 'Bottom sheet explaining flight tracked cabs and adding flight details on the next page.',
-    caption: 'Info—add flight on review; we track and meet you when you land.',
-  },
-];
-
-const postBookingScreens = [
-  {
-    mark: '9',
-    alt: 'On time. The pickup holds.',
-    caption: 'On time—the pickup holds.',
-  },
-  {
-    mark: '9.1',
-    alt: 'Delayed. Landing moves with the flight.',
-    caption: 'Delayed—landing moves with the flight.',
-  },
-  {
-    mark: '9.2',
-    alt: 'After the ride, the trip still says the flight was tracked.',
-    caption: 'After the ride—it still says the flight was tracked.',
+    caption: 'How it works.',
   },
 ];
 
@@ -209,7 +210,43 @@ const flightInfoPrefill = {
   caption: 'Confirm your flight—then Add flight.',
 };
 
-
+const postBookingScreens = [
+  {
+    src: post01,
+    alt: 'Booking confirmed with on-time flight and pickup matched to landing.',
+    caption: 'On time—pickup follows landing.',
+  },
+  {
+    src: post02,
+    alt: 'Booking confirmed with flight tracked cabs and IndiGo flight on the trip.',
+    caption: 'Flight on the booking.',
+  },
+  {
+    src: post03,
+    alt: 'Delayed flight with updated arrival and pickup time on booking confirmed.',
+    caption: 'Delayed—pickup updates.',
+  },
+  {
+    src: post04,
+    alt: 'Driver assigned with delayed flight and pickup still synced to arrival.',
+    caption: 'Driver assigned—time still synced.',
+  },
+  {
+    src: post05,
+    alt: 'Driver arrived with booking details and flight tracking on screen.',
+    caption: 'Driver arrived.',
+  },
+  {
+    src: post06,
+    alt: 'Map with driver at the pickup location and OTP shown.',
+    caption: 'At the pickup location.',
+  },
+  {
+    src: post07,
+    alt: 'In-trip screen with message that the flight was tracked for instant pickup.',
+    caption: 'Tracked through the ride.',
+  },
+];
 ---
 
 <article class="case">
@@ -219,79 +256,51 @@ const flightInfoPrefill = {
 
   <header class="case-hero" id="pickups" data-guide={guideDefault} data-guide-mode="hero">
     <h1 class="case-title">Better airport pickups</h1>
-    <p class="case-lede">The cab had a time. The flight did not.</p>
-    <p class="case-meta">Airport cabs · MakeMyTrip · {role} · {year}</p>
+    <p class="case-lede">We linked airport cabs to flight arrival so pickup time could move with the flight.</p>
+    <p class="case-meta">
+      Airport cabs · MakeMyTrip · {role} · {year} · Shipped
+    </p>
   </header>
-
-  <section
-    class="story-beat pickup-block"
-    id="flow"
-    aria-labelledby="flow-title"
-    data-guide="Before, review never moved cab time with the flight."
-    data-guide-mode="toolkit"
-  >
-    <h2 class="case-section" id="flow-title">Current Experience</h2>
-    <ScreenRail screens={flowScreens} eager />
-  </section>
 
   <section
     class="story-beat pickup-block pickup-numbers-block"
     id="numbers"
     aria-labelledby="numbers-title"
-    data-guide="Most trips happen. Travellers cancel more than ops says no."
+    data-guide="80 complete. We studied the 17 cancellations."
     data-guide-mode="work"
   >
     <PickupNumbersScrolly />
   </section>
 
   <section
+    class="story-beat pickup-block"
+    id="flow"
+    data-guide="Pickup time was set at search. No flight on the booking."
+    data-guide-mode="toolkit"
+  >
+    <PickupBeforeFlow keyScreens={flowKeyScreens} fullScreens={flowFullScreens} />
+  </section>
+
+  <section
     class="story-beat pickup-block pickup-why-block"
     id="open"
     aria-labelledby="open-title"
-    data-guide="Working hypothesis—fixed pickup vs moving flight, three ways it breaks."
+    data-guide="Collect flight info. Sync pickup to landing time."
     data-guide-mode="toolkit"
   >
     <PickupCancellationWhy />
   </section>
 
   <section
-    class="story-beat pickup-move"
-    id="move"
-    aria-labelledby="move-title"
-    data-guide="We already tracked flights—I tied the cab to landing."
-    data-guide-mode="work"
-  >
-    <div class="pickup-move__banner">
-      <h2 class="pickup-move__title" id="move-title">We already track the flight.</h2>
-      <p class="pickup-move__lede">So the cab can wait on landing.</p>
-    </div>
- 
-  </section>
-
-  <section
-    class="story-beat pickup-block"
-    id="touchpoint"
-    aria-labelledby="touchpoint-title"
-    data-guide="Collect at review—less input before the list, later in the funnel."
-    data-guide-mode="method"
-  >
-    <FlightTouchpointFlow />
-  </section>
-
-  <section
     class="story-beat pickup-block"
     id="on-booking"
     aria-labelledby="on-booking-title"
-    data-guide="USP on the list—not one row. Info sets up review."
+    data-guide="List explains tracking before review."
     data-guide-mode="method"
   >
-    <h2 class="case-section" id="on-booking-title">
-      Highlight Flight Tracked Cab as a USP on the listing page
-    </h2>
+    <h2 class="case-section" id="on-booking-title">Bookers see the benefit on the cab list before review</h2>
     <p class="case-body">
-      On airport pickup, the list leads with Flight Tracked Cab—cab ready whenever you land—not a label
-      hidden on one vehicle. Tap info for a short sheet: add your flight on review, and we track it so
-      pickup follows landing.
+      On the cab list, we said pickup can move with the flight. A short sheet explains how before review.
     </p>
     <ScreenRail screens={bookingScreens} eager />
   </section>
@@ -300,48 +309,49 @@ const flightInfoPrefill = {
     class="story-beat pickup-block"
     id="flight-info"
     aria-labelledby="flight-info-title"
-    data-guide="Type, find, or add the flight we already know."
+    data-guide="Three paths on review. We asked there to keep search light."
     data-guide-mode="work"
   >
     <h2 class="case-section" id="flight-info-title">Flight info collection</h2>
     <p class="case-body">
-      On review, connect your flight: enter a number or PNR, or follow <strong>Find your flight</strong> when
-      you do not have it handy. When you already have a MakeMyTrip flight the same day to this airport, we
-      surface it with <strong>Add flight</strong>—no typing.
+      Type a flight number or PNR, use <strong>Find your flight</strong>, or tap <strong>Add flight</strong> on a
+      MakeMyTrip booking we already have.
     </p>
     <FlightInfoCollectionFlow
       primary={flightInfoPrimary}
       alternate={flightInfoAlternate}
       prefill={flightInfoPrefill}
     />
+    <details class="pickup-flight-stitch">
+      <summary class="pickup-flight-stitch__summary">Why we collected flight details at review</summary>
+      <div class="pickup-flight-stitch__inner" id="flight-info-review-label">
+        <FlightTouchpointFlow embedded />
+      </div>
+    </details>
   </section>
 
   <section
     class="story-beat pickup-block"
     id="post-booking"
     aria-labelledby="post-booking-title"
-    data-guide="After pay, pickup follows the flight—not the clock."
+    data-guide="After pay, show flight and updated pickup."
     data-guide-mode="toolkit"
   >
-    <h2 class="case-section" id="post-booking-title">Post booking experience</h2>
+    <h2 class="case-section" id="post-booking-title">Pickup time updates when the flight changes</h2>
     <p class="case-body">
-      After you pay, timing follows the flight—not the time you picked at checkout. On time, pickup
-      holds. Delayed, landing moves with it. The trip keeps showing the flight was tracked.
+      After payment, the trip shows the flight and pickup time. If the flight shifts, pickup updates on screen.
     </p>
-    <ScreenRail screens={postBookingScreens} />
+    <ScreenRail screens={postBookingScreens} eager />
   </section>
 
   <section
     class="story-beat pickup-block"
     id="web"
     aria-labelledby="web-title"
-    data-guide="Same flight ask on web before pay."
+    data-guide="Same flight ask on web review."
     data-guide-mode="faq"
   >
-    <h2 class="case-section" id="web-title">Same ask on web before you pay</h2>
-    <p class="case-body">
-      On a wide screen you can type the flight or confirm one we already found.
-    </p>
+    <h2 class="case-section" id="web-title">Same flow on web</h2>
     <figure class="pickup-wide">
       <Image
         class="pickup-wide__img"
@@ -351,18 +361,24 @@ const flightInfoPrefill = {
         sizes="(max-width: 768px) 100vw, min(1024px, 92vw)"
         loading="lazy"
       />
-      <figcaption>Web review—same flight ask before you pay.</figcaption>
+      <figcaption>Web review—add or confirm the flight before pay.</figcaption>
     </figure>
   </section>
 
   <section
-    class="story-beat pickup-block"
+    class="story-beat pickup-block pickup-close"
     id="close"
-    aria-labelledby="close-title"
-    data-guide="The booking follows the flight."
+    aria-labelledby="close-next-title"
+    data-guide="33% fewer user cancellations. Flight attach ~80% on review."
     data-guide-mode="contact"
   >
-    <h2 class="case-section" id="close-title">The booking follows the flight.</h2>
+    <h2 class="case-section" id="close-next-title">What happened next</h2>
+    <ul class="pickup-close__list" role="list">
+      <li>Flight Tracked Cab shipped—list, review, trip, and web.</li>
+      <li>User cancellations fell 33%. Overall fulfilment rose—bookers seemed more confident going through with the trip.</li>
+      <li>Flight attach on review hovered around 80%. Conversion on that page was up 2%.</li>
+      <li>Still watching edge cases—odd flight changes, ops rules, and drop-to-airport trips without a landing time.</li>
+    </ul>
   </section>
 
   <CaseNext next={next} />
@@ -376,6 +392,7 @@ const flightInfoPrefill = {
 
   .case-lede {
     margin-top: var(--space-2);
+    max-width: 42ch;
   }
 
   .pickup-block {
@@ -384,55 +401,36 @@ const flightInfoPrefill = {
     gap: var(--space-4);
   }
 
+  .pickup-block :global(.screen-rail-wrap),
+  .pickup-block :global(.screen-rail--one) {
+    margin-top: 0;
+  }
+
+  .pickup-block :global(.flight-info-flow) {
+    margin-top: 0;
+  }
+
   .pickup-why-block {
     margin-top: var(--case-gap);
   }
 
-  .pickup-why-block :global(.cancel-timing) {
+  .pickup-why-block :global(.hypothesis-callout) {
     max-width: none;
   }
 
-  .pickup-move {
-    margin-top: var(--case-gap);
-    display: grid;
-    gap: var(--space-4);
-  }
-
-  .pickup-move__banner {
-    margin-inline: -48px;
-    padding: clamp(2rem, 5.5vw, 3.25rem) clamp(1.75rem, 4.5vw, 3rem);
-    border-radius: clamp(28px, 5vw, 48px);
-    background: var(--color-airport-mint);
-    display: grid;
-    gap: 0.15em;
-    max-width: none;
-  }
-
-  .pickup-move__title,
-  .pickup-move__lede {
+  .pickup-asset-note {
     margin: 0;
-    font-family: var(--font-home-display);
-    font-size: clamp(1.85rem, 4.6vw, 3.35rem);
-    font-weight: 400;
-    letter-spacing: -0.03em;
-    line-height: 1.12;
-    color: #0a0a0a;
-    text-wrap: balance;
-  }
-
-  .pickup-move__lede {
-    font-style: italic;
-  }
-
-  .pickup-move__body {
-    max-width: 36ch;
-    padding-inline: 2px;
+    font-family: var(--font-home);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--color-home-muted);
+    max-width: 42ch;
   }
 
   .pickup-wide {
     display: grid;
     gap: 10px;
-    margin-top: var(--space-3);
+    margin-top: var(--space-2);
   }
 
   .pickup-wide__img {
@@ -447,13 +445,72 @@ const flightInfoPrefill = {
     font-size: var(--case-body);
     line-height: 1.5;
     color: var(--color-home-muted);
-    max-width: 28ch;
+    max-width: 36ch;
   }
 
-  @media (min-width: 768px) {
-    .pickup-move__banner {
-      margin-inline: -96px;
-      padding-inline: clamp(3rem, 7vw, 5rem);
-    }
+  .pickup-close {
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--color-home-rule);
+  }
+
+  .pickup-close__list {
+    margin: 0;
+    padding: 0 0 0 1.15rem;
+    display: grid;
+    gap: var(--space-3);
+    max-width: 44ch;
+    font-family: var(--font-home);
+    font-size: var(--case-body);
+    line-height: 1.55;
+    color: var(--color-home-muted);
+  }
+
+  .pickup-close__list li {
+    text-wrap: pretty;
+  }
+
+  .pickup-flight-stitch {
+    margin: var(--space-2) 0 0;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-home-rule);
+    width: 100%;
+    max-width: none;
+  }
+
+  .pickup-flight-stitch__summary {
+    font-family: var(--font-home);
+    font-size: var(--case-body);
+    font-weight: 600;
+    color: var(--color-home-ink);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .pickup-flight-stitch__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .pickup-flight-stitch__summary::before {
+    content: '▸ ';
+    display: inline-block;
+    transition: transform var(--dur-fast) var(--ease-soft);
+  }
+
+  .pickup-flight-stitch[open] .pickup-flight-stitch__summary::before {
+    transform: rotate(90deg);
+  }
+
+  .pickup-flight-stitch__summary:hover {
+    color: var(--color-home-muted);
+  }
+
+  .pickup-flight-stitch__summary:focus-visible {
+    outline: 2px solid var(--color-home-ink);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .pickup-flight-stitch__inner {
+    margin-top: var(--space-4);
   }
 </style>

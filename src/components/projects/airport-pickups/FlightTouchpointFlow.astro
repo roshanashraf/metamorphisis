@@ -1,92 +1,74 @@
 ---
+interface Props {
+  /** Journey and table only — for use inside an accordion on the case study. */
+  embedded?: boolean;
+}
+
+const { embedded = false } = Astro.props;
+
 const journey = [
-  {
-    n: '01',
-    label: 'Search',
-    primary: 'Add pickup · Add drop',
-    secondary: 'Add pickup time',
-    highlight: false,
-  },
-  { n: '02', label: 'Cab list', primary: 'Pick a cab', highlight: false },
-  {
-    n: '03',
-    label: 'Review',
-    primary: 'Review details',
-    callout: 'Collect flight details here',
-    highlight: true,
-  },
-  { n: '04', label: 'Payment', primary: 'Complete', highlight: false },
+  { label: 'Search', desc: 'Route and time' },
+  { label: 'Choose a cab', desc: 'List' },
+  { label: 'Review and add flight', desc: 'Link flight', highlight: true },
+  { label: 'Pay', desc: 'Pay' },
 ];
 
-const contenders = [
+const placements = [
   {
-    option: 'A',
-    title: 'Search page',
-    subtitle: null,
+    placement: 'During search',
+    benefit: 'Flight known early',
+    tradeoff: 'Heavier search',
     chosen: false,
-    points: [
-      { sign: '+', text: 'Flight known before the cab list' },
-      { sign: '−', text: 'Extra field on every drop-off' },
-      { sign: '−', text: 'Pickup time competes with landing time' },
-    ],
   },
   {
-    option: 'B',
-    title: 'After picking a cab',
-    subtitle: 'An intermediary page',
+    placement: 'After choosing a cab',
+    benefit: 'Focused step',
+    tradeoff: 'Extra screen',
     chosen: false,
-    points: [{ sign: '−', text: 'Intrusive' }],
   },
   {
-    option: 'C',
-    title: 'At review',
-    subtitle: null,
+    placement: 'Review — chosen',
+    benefit: 'With trip details',
+    tradeoff: 'Later in flow',
     chosen: true,
-    points: [
-      { sign: '+', text: 'Only for airport pickup + tracked cab' },
-      { sign: '+', text: 'Show or type at commitment' },
-      { sign: '+', text: 'Less input before reaching the cab list' },
-      { sign: '−', text: 'Later in the funnel', dim: true },
-    ],
   },
 ];
 ---
 
-<article class="touchpoint-flow" aria-labelledby="touchpoint-title">
-  <header class="touchpoint-flow__hero">
-    <div class="touchpoint-flow__hero-top">
-      <p class="touchpoint-flow__eyebrow">
-        <span class="touchpoint-flow__eyebrow-mark" aria-hidden="true"></span>
-        Decision 01 / Airport cabs
-      </p>
-      <p class="touchpoint-flow__kicker-side">Product thinking</p>
-    </div>
-    <div class="touchpoint-flow__hero-grid">
-      <h2 class="case-section touchpoint-flow__title" id="touchpoint-title">
-        Where should we collect flight details?
-      </h2>
-      <aside class="touchpoint-flow__context">
-        <p class="touchpoint-flow__context-label">The context</p>
-        <p class="touchpoint-flow__context-line">Airport pickup depends on landing time.</p>
-        <p class="touchpoint-flow__context-line">Airport drop-off does not.</p>
-      </aside>
-    </div>
-  </header>
+<div class:list={['touchpoint-flow', embedded && 'touchpoint-flow--embedded']} aria-labelledby={embedded ? 'touchpoint-embedded-title' : 'touchpoint-title'}>
+  {
+    embedded ? (
+      <header class="touchpoint-flow__intro">
+        <p class="touchpoint-flow__lede" id="touchpoint-embedded-title">
+          We asked after the cab was chosen. Search stays light. The ask comes later.
+        </p>
+      </header>
+    ) : (
+      <header class="touchpoint-flow__intro">
+        <h2 class="case-section touchpoint-flow__title" id="touchpoint-title">
+          We collected flight details at review
+        </h2>
+        <p class="touchpoint-flow__lede">
+          We asked for the flight on review, after cab choice. Search stays light; the ask comes later.
+        </p>
+      </header>
+    )
+  }
 
   <section class="touchpoint-flow__section" aria-labelledby="touchpoint-journey-label">
-    <p class="touchpoint-flow__section-label" id="touchpoint-journey-label">01 / Current user journey</p>
+    <p class="touchpoint-flow__section-label" id="touchpoint-journey-label">Journey</p>
     <ol class="touchpoint-flow__journey">
       {
         journey.map((step, i) => (
           <>
-            <li class:list={['touchpoint-flow__journey-step', step.highlight && 'touchpoint-flow__journey-step--chosen']}>
-              <div class="touchpoint-flow__journey-head">
-                <span class="touchpoint-flow__journey-n">{step.n}</span>
-                <span class="touchpoint-flow__journey-label">{step.label}</span>
-              </div>
-              <p class="touchpoint-flow__journey-primary">{step.primary}</p>
-              {step.secondary ? <p class="touchpoint-flow__journey-secondary">{step.secondary}</p> : null}
-              {step.callout ? <p class="touchpoint-flow__journey-callout">{step.callout}</p> : null}
+            <li
+              class:list={[
+                'touchpoint-flow__journey-step',
+                step.highlight && 'touchpoint-flow__journey-step--chosen',
+              ]}
+            >
+              <p class="touchpoint-flow__journey-label">{step.label}</p>
+              <p class="touchpoint-flow__journey-desc">{step.desc}</p>
             </li>
             {i < journey.length - 1 ? <li class="touchpoint-flow__journey-arrow" aria-hidden="true">→</li> : null}
           </>
@@ -95,60 +77,41 @@ const contenders = [
     </ol>
   </section>
 
-  <section class="touchpoint-flow__section" aria-labelledby="touchpoint-options-label">
-    <p class="touchpoint-flow__section-label" id="touchpoint-options-label">02 / Three places to ask</p>
-    <ul class="touchpoint-flow__options" role="list">
-      {
-        contenders.map((card) => (
-          <li class:list={['touchpoint-flow__option', card.chosen && 'touchpoint-flow__option--chosen']}>
-            <div class="touchpoint-flow__option-head">
-              <p class="touchpoint-flow__option-tag">Option {card.option}</p>
-              {card.chosen ? <span class="touchpoint-flow__chosen-badge">Chosen</span> : null}
-            </div>
-            <p class="touchpoint-flow__option-title">{card.title}</p>
-            {card.subtitle ? <p class="touchpoint-flow__option-sub">{card.subtitle}</p> : null}
-            <ul class="touchpoint-flow__option-points" role="list">
-              {card.points.map((point) => (
-                <li
-                  class:list={[
-                    'touchpoint-flow__point',
-                    point.sign === '+' ? 'touchpoint-flow__point--pro' : 'touchpoint-flow__point--con',
-                    point.dim && 'touchpoint-flow__point--dim',
-                  ]}
-                >
-                  <span class="touchpoint-flow__point-sign" aria-hidden="true">{point.sign}</span>
-                  {point.text}
-                </li>
-              ))}
-            </ul>
-          </li>
-        ))
-      }
-    </ul>
+  <section class="touchpoint-flow__section" aria-labelledby="touchpoint-table-label">
+    <p class="touchpoint-flow__section-label" id="touchpoint-table-label">Placement options</p>
+    <div class="touchpoint-flow__table-wrap" role="region" aria-labelledby="touchpoint-table-label" tabindex="0">
+      <table class="touchpoint-flow__table">
+        <thead>
+          <tr>
+            <th scope="col">Placement</th>
+            <th scope="col">Benefit</th>
+            <th scope="col">Tradeoff</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            placements.map((row) => (
+              <tr class:list={[row.chosen && 'touchpoint-flow__row--chosen']}>
+                <th scope="row">{row.placement}</th>
+                <td>{row.benefit}</td>
+                <td>{row.tradeoff}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
   </section>
-
-  <footer class="touchpoint-flow__decision">
-    <p class="touchpoint-flow__decision-label">The decision</p>
-    <p class="touchpoint-flow__decision-title">Collect at review.</p>
-    <p class="touchpoint-flow__decision-note">
-      Less input to reach the cab list. The tradeoff: asking later in the funnel.
-    </p>
-  </footer>
-</article>
+</div>
 
 <style>
   .touchpoint-flow {
     --tp-accent: #b74525;
-    --tp-ink: #202a27;
-    --tp-muted: #68716d;
-    --tp-line: #dbdfd8;
-    --tp-context: #f2f1ea;
+    --tp-ink: var(--color-home-ink);
+    --tp-muted: var(--color-home-muted);
+    --tp-line: var(--color-home-rule);
     --tp-review-surface: #f9e9de;
     --tp-review-line: #dfb39e;
-    --tp-chosen: #202a27;
-    --tp-chosen-badge: #e2eacf;
-    --tp-chosen-soft: #f3f5ef;
-    --tp-chosen-muted: #ccd8cb;
 
     display: grid;
     gap: clamp(var(--space-5), 5vw, var(--space-6));
@@ -157,106 +120,41 @@ const contenders = [
   }
 
   html[data-theme='dark'] .touchpoint-flow {
-    --tp-context: var(--color-home-plate);
     --tp-review-surface: color-mix(in srgb, var(--color-orange) 18%, var(--color-home-plate));
     --tp-review-line: color-mix(in srgb, var(--color-orange) 45%, var(--color-home-rule));
-    --tp-chosen: var(--color-home-ink);
-    --tp-chosen-soft: var(--color-home-muted);
-    --tp-chosen-muted: color-mix(in srgb, var(--color-home-muted) 85%, transparent);
-    --tp-ink: var(--color-home-ink);
-    --tp-muted: var(--color-home-muted);
-    --tp-line: var(--color-home-rule);
   }
 
-  .touchpoint-flow__hero {
+  .touchpoint-flow__intro {
     display: grid;
+    gap: var(--space-3);
+    max-width: 40rem;
+  }
+
+  .touchpoint-flow--embedded {
     gap: var(--space-4);
+    max-width: none;
   }
 
-  .touchpoint-flow__hero-top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-2);
-  }
-
-  .touchpoint-flow__eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
+  .touchpoint-flow__title,
+  .touchpoint-flow__embedded-title {
     margin: 0;
-    font-family: var(--font-home);
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--tp-accent);
-  }
-
-  .touchpoint-flow__eyebrow-mark {
-    width: 8px;
-    height: 8px;
-    border-radius: 4px;
-    background: var(--tp-accent);
-    flex-shrink: 0;
-  }
-
-  .touchpoint-flow__kicker-side {
-    margin: 0;
-    font-family: var(--font-home);
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--tp-muted);
-  }
-
-  .touchpoint-flow__hero-grid {
-    display: grid;
-    gap: var(--space-4);
-    align-items: start;
-  }
-
-  @media (min-width: 768px) {
-    .touchpoint-flow__hero-grid {
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      gap: var(--space-5);
-    }
-  }
-
-  .touchpoint-flow__title {
-    margin: 0;
-    max-width: 14ch;
-    color: var(--tp-ink);
     text-wrap: balance;
   }
 
-  .touchpoint-flow__context {
-    margin: 0;
-    padding: var(--space-4) var(--space-5);
-    border-radius: 12px;
-    background: var(--tp-context);
-    display: grid;
-    gap: 0.35rem;
-  }
-
-  .touchpoint-flow__context-label {
-    margin: 0 0 var(--space-1);
+  .touchpoint-flow__embedded-title {
     font-family: var(--font-home);
-    font-size: 0.6875rem;
+    font-size: 0.9375rem;
     font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--tp-accent);
+    line-height: 1.35;
+    color: var(--tp-ink);
   }
 
-  .touchpoint-flow__context-line {
+  .touchpoint-flow__lede {
     margin: 0;
     font-family: var(--font-home);
-    font-size: 1rem;
-    line-height: 1.5;
-    color: var(--tp-ink);
+    font-size: var(--case-body);
+    line-height: 1.55;
+    color: var(--tp-muted);
     text-wrap: pretty;
   }
 
@@ -277,24 +175,20 @@ const contenders = [
 
   .touchpoint-flow__journey {
     display: flex;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     align-items: stretch;
-    gap: 0;
+    gap: var(--space-2);
     margin: 0;
     padding: 0;
     list-style: none;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: thin;
   }
 
   .touchpoint-flow__journey-step {
-    flex: 0 0 min(100%, 16.875rem);
-    min-width: 12.5rem;
+    flex: 1 1 min(100%, 9rem);
     display: grid;
-    gap: 0.35rem;
+    gap: 0.25rem;
     align-content: start;
-    padding: var(--space-4);
+    padding: var(--space-3) var(--space-4);
     border-radius: 12px;
     border: 1px solid var(--tp-line);
     background: var(--color-home-bg);
@@ -305,38 +199,20 @@ const contenders = [
     border-color: var(--tp-review-line);
   }
 
-  .touchpoint-flow__journey-head {
-    display: flex;
-    align-items: baseline;
-    gap: 0.5rem;
-  }
-
-  .touchpoint-flow__journey-n,
   .touchpoint-flow__journey-label {
+    margin: 0;
     font-family: var(--font-home);
-    font-size: 0.6875rem;
+    font-size: 0.875rem;
     font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--tp-muted);
+    line-height: 1.35;
+    color: var(--tp-ink);
   }
 
-  .touchpoint-flow__journey-step--chosen .touchpoint-flow__journey-n,
   .touchpoint-flow__journey-step--chosen .touchpoint-flow__journey-label {
     color: var(--tp-accent);
   }
 
-  .touchpoint-flow__journey-primary {
-    margin: 0.35rem 0 0;
-    font-family: var(--font-home);
-    font-size: 0.9375rem;
-    font-weight: 500;
-    line-height: 1.4;
-    color: var(--tp-ink);
-    text-wrap: pretty;
-  }
-
-  .touchpoint-flow__journey-secondary {
+  .touchpoint-flow__journey-desc {
     margin: 0;
     font-family: var(--font-home);
     font-size: 0.75rem;
@@ -344,197 +220,70 @@ const contenders = [
     color: var(--tp-muted);
   }
 
-  .touchpoint-flow__journey-callout {
-    margin: 0.35rem 0 0;
-    font-family: var(--font-home);
-    font-size: 0.75rem;
-    font-weight: 600;
-    line-height: 1.35;
-    color: var(--tp-accent);
-  }
-
   .touchpoint-flow__journey-arrow {
-    flex: 0 0 1.25rem;
+    flex: 0 0 auto;
     align-self: center;
     list-style: none;
-    text-align: center;
     font-size: 1rem;
     color: var(--tp-muted);
   }
 
-  .touchpoint-flow__options {
-    display: grid;
-    gap: var(--space-3);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  @media (min-width: 900px) {
-    .touchpoint-flow__options {
-      grid-template-columns: 1fr 1fr 1.25fr;
-      align-items: stretch;
+  @media (max-width: 559px) {
+    .touchpoint-flow__journey-arrow {
+      display: none;
     }
   }
 
-  .touchpoint-flow__option {
-    display: grid;
-    gap: var(--space-2);
-    align-content: start;
-    padding: var(--space-5);
-    border-radius: 14px;
-    border: 1px solid var(--tp-line);
-    background: var(--color-home-bg);
+  .touchpoint-flow__table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
   }
 
-  .touchpoint-flow__option--chosen {
-    border: none;
-    background: var(--tp-chosen);
-    color: var(--tp-chosen-soft);
-  }
-
-  .touchpoint-flow__option-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-2);
-    min-height: 1.5rem;
-  }
-
-  .touchpoint-flow__option-tag {
-    margin: 0;
+  .touchpoint-flow__table {
+    width: 100%;
+    min-width: 28rem;
+    border-collapse: collapse;
     font-family: var(--font-home);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    text-align: left;
+  }
+
+  .touchpoint-flow__table th,
+  .touchpoint-flow__table td {
+    padding: var(--space-3) var(--space-3);
+    border-bottom: 1px solid var(--tp-line);
+    vertical-align: top;
+    text-wrap: pretty;
+  }
+
+  .touchpoint-flow__table thead th {
     font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--tp-muted);
-  }
-
-  .touchpoint-flow__option--chosen .touchpoint-flow__option-tag {
-    color: var(--tp-chosen-muted);
-  }
-
-  .touchpoint-flow__chosen-badge {
-    padding: 0.35rem 0.75rem;
-    border-radius: 999px;
-    font-family: var(--font-home);
-    font-size: 0.625rem;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--tp-chosen);
-    background: var(--tp-chosen-badge);
-  }
-
-  .touchpoint-flow__option-title {
-    margin: 0;
-    font-family: var(--font-home-display);
-    font-size: clamp(1.35rem, 2.5vw, 1.75rem);
-    font-weight: 400;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-    color: var(--tp-ink);
-    text-wrap: pretty;
-  }
-
-  .touchpoint-flow__option--chosen .touchpoint-flow__option-title {
-    color: #fff;
-  }
-
-  .touchpoint-flow__option-sub {
-    margin: calc(-1 * var(--space-1)) 0 0;
-    font-family: var(--font-home);
-    font-size: 0.875rem;
-    line-height: 1.45;
     color: var(--tp-muted);
+    border-bottom-width: 2px;
   }
 
-  .touchpoint-flow__option--chosen .touchpoint-flow__option-sub {
-    color: var(--tp-chosen-muted);
-  }
-
-  .touchpoint-flow__option-points {
-    margin: var(--space-2) 0 0;
-    padding: 0;
-    list-style: none;
-    display: grid;
-    gap: 0.5rem;
-  }
-
-  .touchpoint-flow__point {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 0.35rem;
-    font-family: var(--font-home);
-    font-size: 0.875rem;
-    line-height: 1.45;
-    color: var(--tp-ink);
-    text-wrap: pretty;
-  }
-
-  .touchpoint-flow__option--chosen .touchpoint-flow__point {
-    color: var(--tp-chosen-soft);
-  }
-
-  .touchpoint-flow__point--con,
-  .touchpoint-flow__point--dim {
-    color: var(--tp-muted);
-  }
-
-  .touchpoint-flow__option--chosen .touchpoint-flow__point--con,
-  .touchpoint-flow__option--chosen .touchpoint-flow__point--dim {
-    color: var(--tp-chosen-muted);
-  }
-
-  .touchpoint-flow__point-sign {
-    font-weight: 500;
-  }
-
-  .touchpoint-flow__decision {
-    display: grid;
-    gap: var(--space-3);
-    padding-top: var(--space-5);
-    border-top: 1px solid var(--tp-line);
-  }
-
-  @media (min-width: 768px) {
-    .touchpoint-flow__decision {
-      grid-template-columns: auto auto 1fr;
-      align-items: baseline;
-      column-gap: var(--space-4);
-    }
-
-    .touchpoint-flow__decision-note {
-      grid-column: 3;
-    }
-  }
-
-  .touchpoint-flow__decision-label {
-    margin: 0;
-    font-family: var(--font-home);
-    font-size: 0.6875rem;
+  .touchpoint-flow__table tbody th[scope='row'] {
     font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--tp-accent);
-  }
-
-  .touchpoint-flow__decision-title {
-    margin: 0;
-    font-family: var(--font-home-display);
-    font-size: clamp(1.25rem, 2.5vw, 1.375rem);
-    line-height: 1.3;
     color: var(--tp-ink);
-    text-wrap: balance;
+    white-space: nowrap;
   }
 
-  .touchpoint-flow__decision-note {
-    margin: 0;
-    font-family: var(--font-home);
-    font-size: 0.875rem;
-    line-height: 1.5;
+  .touchpoint-flow__table tbody td {
     color: var(--tp-muted);
-    text-wrap: pretty;
+  }
+
+  .touchpoint-flow__row--chosen th,
+  .touchpoint-flow__row--chosen td {
+    background: color-mix(in srgb, var(--tp-review-surface) 55%, var(--color-home-bg));
+  }
+
+  .touchpoint-flow__row--chosen th[scope='row'] {
+    color: var(--tp-accent);
   }
 </style>

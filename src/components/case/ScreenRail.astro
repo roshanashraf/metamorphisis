@@ -41,7 +41,7 @@ const single = screens.length === 1 ? screens[0] : null;
       </figure>
     </div>
   ) : (
-    <div class="screen-rail-wrap" data-screen-rail-wrap>
+    <div class="screen-rail-wrap" data-screen-rail-wrap data-screen-count={screens.length}>
       <div
         class="screen-rail"
         data-screen-rail
@@ -110,16 +110,19 @@ const single = screens.length === 1 ? screens[0] : null;
       return scroller.scrollWidth - scroller.clientWidth;
     }
 
+    const slideCount = Number(wrap.dataset.screenCount) || scroller.querySelectorAll('.screen-rail__item').length;
+
     function update() {
       const max = limit();
       const overflow = max > 8;
-      prev.hidden = !overflow || scroller.scrollLeft <= 4;
-      next.hidden = !overflow || scroller.scrollLeft >= max - 4;
+      const needsNav = slideCount > 1 && overflow;
+      prev.hidden = !needsNav || scroller.scrollLeft <= 4;
+      next.hidden = !needsNav || scroller.scrollLeft >= max - 4;
     }
 
     function canStep(direction: number) {
       const max = limit();
-      if (max <= 8) return false;
+      if (slideCount <= 1 || max <= 8) return false;
       if (direction > 0) return scroller.scrollLeft < max - 4;
       return scroller.scrollLeft > 4;
     }
@@ -152,6 +155,9 @@ const single = screens.length === 1 ? screens[0] : null;
     next.addEventListener('click', onNext);
     scroller.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', update);
+    const resizeTarget = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => update()) : null;
+    resizeTarget?.observe(wrap);
+    resizeTarget?.observe(scroller);
     for (const img of scroller.querySelectorAll('img')) {
       if (!img.complete) img.addEventListener('load', update, { once: true });
     }
@@ -164,6 +170,7 @@ const single = screens.length === 1 ? screens[0] : null;
       next.removeEventListener('click', onNext);
       scroller.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', update);
+      resizeTarget?.disconnect();
     };
   }
 
@@ -228,7 +235,7 @@ const single = screens.length === 1 ? screens[0] : null;
   .screen-rail-wrap {
     position: relative;
     width: 100%;
-    max-width: min(calc(var(--case-shell) - 192px), calc(100vw - 96px));
+    max-width: min(calc(var(--case-shell) - 2 * var(--shell-pad)), calc(100vw - 2 * var(--shell-pad)));
     margin-top: var(--space-5);
     margin-inline: 0;
   }

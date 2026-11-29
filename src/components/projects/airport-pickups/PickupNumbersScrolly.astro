@@ -1,100 +1,109 @@
 ---
+/** Donut slice. Angles are 0–1 of a full turn, 0 at the top, clockwise. */
+function donut(cx: number, cy: number, outer: number, inner: number, start: number, end: number) {
+  const toRad = (t: number) => ((t * 360 - 90) * Math.PI) / 180;
+  const large = end - start > 0.5 ? 1 : 0;
+  const ox0 = cx + outer * Math.cos(toRad(start));
+  const oy0 = cy + outer * Math.sin(toRad(start));
+  const ox1 = cx + outer * Math.cos(toRad(end));
+  const oy1 = cy + outer * Math.sin(toRad(end));
+  const ix0 = cx + inner * Math.cos(toRad(end));
+  const iy0 = cy + inner * Math.sin(toRad(end));
+  const ix1 = cx + inner * Math.cos(toRad(start));
+  const iy1 = cy + inner * Math.sin(toRad(start));
+  return `M ${ox0} ${oy0} A ${outer} ${outer} 0 ${large} 1 ${ox1} ${oy1} L ${ix0} ${iy0} A ${inner} ${inner} 0 ${large} 0 ${ix1} ${iy1} Z`;
+}
+
+function pop(start: number, end: number, dist = 6) {
+  const mid = (start + end) / 2;
+  const rad = ((mid * 360 - 90) * Math.PI) / 180;
+  const x = Math.cos(rad) * dist;
+  const y = Math.sin(rad) * dist;
+  return `translate(${x.toFixed(2)} ${y.toFixed(2)})`;
+}
+
+const cx = 70;
+const cy = 70;
+const outer = 52;
+const inner = 32;
+
+const slices = [
+  { segment: 'ok', start: 0, end: 0.8, label: '80 completed' },
+  { segment: 'traveller', start: 0.8, end: 0.97, label: '17 cancelled by bookers' },
+  { segment: 'operator', start: 0.97, end: 1, label: '3 declined by operators' },
+];
+
+const legend = [
+  { segment: 'ok' as const, value: '80', label: 'Completed', mod: 'ok' },
+  { segment: 'traveller' as const, value: '17', label: 'Cancelled by bookers', mod: 'traveller' },
+  { segment: 'operator' as const, value: '3', label: 'declined by operators', mod: 'operator' },
+];
+---
 
 <article class="pickup-outcomes" data-pickup-numbers data-segment="all" aria-labelledby="numbers-title">
-  <header class="pickup-outcomes__intro">
-    <p class="pickup-outcomes__kicker">Booking outcomes</p>
-    <h2 class="case-section pickup-outcomes__headline" id="numbers-title">
-      80 in 100 bookings are fulfilled.
-    </h2>
-    <p class="pickup-outcomes__lede">
-      The remaining 20 are cancelled by bookers or denied by operators.
-    </p>
-  </header>
-
   <p class="pickup-outcomes__sr">
-    Of one hundred airport pickup bookings, eighty were fulfilled, seventeen were cancelled by bookers, and
-    three were denied by operators.
+    Of one hundred airport pickup bookings, eighty were completed, seventeen were cancelled by bookers,
+    and three were declined by cab operators.
   </p>
 
-  <div class="pickup-outcomes__chart" role="img" aria-labelledby="numbers-title">
-    <p class="pickup-outcomes__total" data-pickup-numbers-value>100 bookings</p>
+  <div class="pickup-outcomes__layout">
+    <div class="pickup-outcomes__copy">
+      <header class="pickup-outcomes__intro">
+        <p class="pickup-outcomes__kicker">The Problem</p>
+        <h2 class="case-section pickup-outcomes__headline" id="numbers-title">
+          20 out of 100 bookings were not completed
+        </h2>
+      </header>
 
-    <div class="pickup-outcomes__bar" role="group" aria-label="Booking outcomes out of 100">
-      <button
-        type="button"
-        class="pickup-outcomes__seg pickup-outcomes__seg--ok"
-        data-segment="ok"
-        aria-pressed="false"
-        aria-label="80 fulfilled"
-      ></button>
-      <button
-        type="button"
-        class="pickup-outcomes__seg pickup-outcomes__seg--traveller"
-        data-segment="traveller"
-        aria-pressed="false"
-        aria-label="17 cancelled by bookers"
-      ></button>
-      <button
-        type="button"
-        class="pickup-outcomes__seg pickup-outcomes__seg--operator"
-        data-segment="operator"
-        aria-pressed="false"
-        aria-label="3 denied by operators"
-      ></button>
+      <ul class="pickup-outcomes__legend" role="list">
+        {
+          legend.map((item) => (
+            <li>
+              <button
+                type="button"
+                class={`pickup-outcomes__legend-btn pickup-outcomes__legend-btn--${item.mod}`}
+                data-segment={item.segment}
+                aria-pressed="false"
+              >
+                <span class="pickup-outcomes__legend-swatch" aria-hidden="true" />
+                <span class="pickup-outcomes__legend-text">
+                  <span class="pickup-outcomes__legend-value">{item.value}</span>
+                  {item.label}
+                </span>
+              </button>
+            </li>
+          ))
+        }
+      </ul>
     </div>
 
-    <div class="pickup-outcomes__keys">
-      <div class="pickup-outcomes__key pickup-outcomes__key--ok">
-        <span class="pickup-outcomes__tick pickup-outcomes__tick--ok" aria-hidden="true"></span>
-        <button type="button" class="pickup-outcomes__key-btn" data-segment="ok" aria-pressed="false">
-          <span class="pickup-outcomes__key-value">80</span>
-          <span class="pickup-outcomes__key-label">Fulfilled</span>
-        </button>
-      </div>
-
-      <div class="pickup-outcomes__unfulfilled">
-        <button
-          type="button"
-          class="pickup-outcomes__unfulfilled-head"
-          data-segment="fail"
-          aria-pressed="false"
-        >
-          <span class="pickup-outcomes__bracket" aria-hidden="true"></span>
-          <span class="pickup-outcomes__unfulfilled-value">20 unfulfilled</span>
-        </button>
-        <p class="pickup-outcomes__unfulfilled-note">Of the 20 unfulfilled bookings</p>
-        <div class="pickup-outcomes__unfulfilled-split">
-          <div class="pickup-outcomes__key pickup-outcomes__key--traveller">
-            <span class="pickup-outcomes__tick pickup-outcomes__tick--traveller" aria-hidden="true"></span>
-            <button
-              type="button"
-              class="pickup-outcomes__key-btn"
-              data-segment="traveller"
-              aria-pressed="false"
-            >
-              <span class="pickup-outcomes__key-value">17</span>
-              <span class="pickup-outcomes__key-label">Cancelled by bookers</span>
-            </button>
-          </div>
-          <div class="pickup-outcomes__key pickup-outcomes__key--operator">
-            <span class="pickup-outcomes__tick pickup-outcomes__tick--operator" aria-hidden="true"></span>
-            <button
-              type="button"
-              class="pickup-outcomes__key-btn"
-              data-segment="operator"
-              aria-pressed="false"
-            >
-              <span class="pickup-outcomes__key-value">3</span>
-              <span class="pickup-outcomes__key-label">Denied by operators</span>
-            </button>
-          </div>
+    <div class="pickup-outcomes__viz">
+      <div class="pickup-outcomes__pie-wrap">
+        <svg class="pickup-outcomes__pie" viewBox="0 0 140 140" role="img" aria-labelledby="numbers-title">
+          {
+            slices.map((slice) => (
+              <path
+                class={`pickup-outcomes__slice pickup-outcomes__slice--${slice.segment}`}
+                data-segment={slice.segment}
+                data-slice
+                data-pop={pop(slice.start, slice.end)}
+                d={donut(cx, cy, outer, inner, slice.start, slice.end)}
+                tabindex="0"
+                role="button"
+                aria-label={slice.label}
+              />
+            ))
+          }
+        </svg>
+        <div class="pickup-outcomes__hole">
+          <p class="pickup-outcomes__center" data-pickup-numbers-value>100</p>
+          <p class="pickup-outcomes__center-sub" data-pickup-numbers-sub>bookings</p>
         </div>
       </div>
+      <p class="pickup-outcomes__note" data-pickup-numbers-line>
+        17 cancelled by bookers. 3 declined by operators.
+      </p>
     </div>
-
-    <p class="pickup-outcomes__readout" data-pickup-numbers-line>
-      80 fulfilled · 17 cancelled by bookers · 3 denied by operators.
-    </p>
   </div>
 </article>
 
@@ -117,10 +126,8 @@
     --outcome-ok: #1b934e;
     --outcome-traveller: #e7a034;
     --outcome-operator: #ed665b;
-    display: grid;
-    gap: var(--space-5);
     width: 100%;
-    max-width: 46rem;
+    max-width: min(52rem, 100%);
   }
 
   html[data-theme='dark'] .pickup-outcomes {
@@ -140,10 +147,29 @@
     border: 0;
   }
 
+  .pickup-outcomes__layout {
+    display: grid;
+    gap: var(--space-4) var(--space-5);
+    align-items: center;
+  }
+
+  @media (min-width: 720px) {
+    .pickup-outcomes__layout {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-5) var(--space-6);
+    }
+  }
+
+  .pickup-outcomes__copy {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+    max-width: 36rem;
+  }
+
   .pickup-outcomes__intro {
     display: grid;
     gap: var(--space-2);
-    max-width: 36rem;
   }
 
   .pickup-outcomes__kicker {
@@ -161,247 +187,204 @@
     text-wrap: balance;
   }
 
-  .pickup-outcomes__lede {
-    margin: 0;
-    font-family: var(--font-home);
-    font-size: var(--case-body);
-    line-height: 1.55;
-    color: var(--color-home-muted);
-    text-wrap: pretty;
-  }
-
-  .pickup-outcomes__chart {
-    display: grid;
-    gap: var(--space-3);
-    width: 100%;
-  }
-
-  .pickup-outcomes__total {
-    margin: 0;
-    font-family: var(--font-home-display);
-    font-size: clamp(1.25rem, 2.5vw, 1.5rem);
-    font-weight: 700;
-    line-height: 1.2;
-    color: var(--color-home-ink);
-  }
-
-  .pickup-outcomes__bar {
-    display: flex;
-    width: 100%;
-    height: clamp(2.5rem, 6vw, 3.25rem);
-    border-radius: 999px;
-    overflow: hidden;
-    background: var(--color-home-plate);
-  }
-
-  .pickup-outcomes__seg {
+  .pickup-outcomes__legend {
     margin: 0;
     padding: 0;
-    border: none;
-    cursor: pointer;
-    transition:
-      filter var(--dur-fast) var(--ease-soft),
-      opacity var(--dur-fast) var(--ease-soft),
-      transform var(--dur-fast) var(--ease-out);
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
   }
 
-  .pickup-outcomes__seg--ok {
-    flex: 80 1 0;
-    background: var(--outcome-ok);
-  }
-
-  .pickup-outcomes__seg--traveller {
-    flex: 17 1 0;
-    background: var(--outcome-traveller);
-  }
-
-  .pickup-outcomes__seg--operator {
-    flex: 3 1 0;
-    min-width: 0.35rem;
-    background: var(--outcome-operator);
-  }
-
-  .pickup-outcomes__seg:focus-visible {
-    outline: 2px solid var(--color-home-ink);
-    outline-offset: 2px;
-    z-index: 1;
-  }
-
-  .pickup-outcomes[data-segment='ok'] .pickup-outcomes__seg:not(.pickup-outcomes__seg--ok),
-  .pickup-outcomes[data-segment='fail'] .pickup-outcomes__seg--ok,
-  .pickup-outcomes[data-segment='traveller'] .pickup-outcomes__seg:not(.pickup-outcomes__seg--traveller),
-  .pickup-outcomes[data-segment='operator'] .pickup-outcomes__seg:not(.pickup-outcomes__seg--operator) {
-    opacity: 0.35;
-  }
-
-  .pickup-outcomes[data-segment='ok'] .pickup-outcomes__seg--ok,
-  .pickup-outcomes[data-segment='fail'] .pickup-outcomes__seg--traveller,
-  .pickup-outcomes[data-segment='fail'] .pickup-outcomes__seg--operator,
-  .pickup-outcomes[data-segment='traveller'] .pickup-outcomes__seg--traveller,
-  .pickup-outcomes[data-segment='operator'] .pickup-outcomes__seg--operator {
-    opacity: 1;
-    filter: brightness(1.05);
-  }
-
-  .pickup-outcomes__keys {
-    display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
-    gap: var(--space-4) var(--space-3);
-    align-items: start;
-    width: 100%;
-  }
-
-  @media (max-width: 639px) {
-    .pickup-outcomes__keys {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .pickup-outcomes__key {
-    display: grid;
-    gap: var(--space-2);
-    justify-items: start;
-  }
-
-  .pickup-outcomes__tick {
-    display: block;
-    width: 2px;
-    height: 1.75rem;
-    border-radius: 1px;
-  }
-
-  .pickup-outcomes__tick--ok {
-    background: var(--outcome-ok);
-  }
-
-  .pickup-outcomes__tick--traveller {
-    background: var(--outcome-traveller);
-  }
-
-  .pickup-outcomes__tick--operator {
-    background: var(--outcome-operator);
-  }
-
-  .pickup-outcomes__key-btn,
-  .pickup-outcomes__unfulfilled-head {
+  .pickup-outcomes__legend-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     margin: 0;
-    padding: var(--space-1) var(--space-2);
-    margin-inline: calc(-1 * var(--space-2));
+    padding: 0.35rem 0.5rem;
+    margin-inline: -0.5rem;
     border: 1px solid transparent;
     border-radius: 8px;
     background: transparent;
-    text-align: left;
-    color: inherit;
+    font-family: var(--font-home);
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    color: var(--color-home-muted);
     cursor: pointer;
     transition:
       background-color var(--dur-fast) var(--ease-soft),
       border-color var(--dur-fast) var(--ease-soft);
   }
 
-  .pickup-outcomes__key-btn:hover,
-  .pickup-outcomes__key-btn:focus-visible,
-  .pickup-outcomes__unfulfilled-head:hover,
-  .pickup-outcomes__unfulfilled-head:focus-visible {
+  .pickup-outcomes__legend-btn:hover,
+  .pickup-outcomes__legend-btn:focus-visible {
     background: var(--color-home-plate);
     border-color: var(--color-home-rule);
   }
 
-  .pickup-outcomes__key-btn:focus-visible,
-  .pickup-outcomes__unfulfilled-head:focus-visible {
+  .pickup-outcomes__legend-btn:focus-visible {
     outline: 2px solid var(--color-home-ink);
     outline-offset: 2px;
   }
 
-  .pickup-outcomes__key-btn[aria-pressed='true'],
-  .pickup-outcomes__unfulfilled-head[aria-pressed='true'] {
+  .pickup-outcomes__legend-btn[aria-pressed='true'] {
     border-color: var(--color-home-ink);
     background: var(--color-home-plate);
+    color: var(--color-home-ink);
   }
 
-  .pickup-outcomes__key-value {
+  .pickup-outcomes__legend-swatch {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .pickup-outcomes__legend-btn--ok .pickup-outcomes__legend-swatch {
+    background: var(--outcome-ok);
+  }
+
+  .pickup-outcomes__legend-btn--traveller .pickup-outcomes__legend-swatch {
+    background: var(--outcome-traveller);
+  }
+
+  .pickup-outcomes__legend-btn--operator .pickup-outcomes__legend-swatch {
+    background: var(--outcome-operator);
+  }
+
+  .pickup-outcomes__legend-value {
+    font-weight: 600;
+    color: var(--color-home-ink);
+    margin-right: 0.2em;
+  }
+
+  .pickup-outcomes__viz {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-3);
+    width: clamp(12.5rem, 36vw, 15.5rem);
+  }
+
+  @media (min-width: 720px) {
+    .pickup-outcomes__viz {
+      justify-self: end;
+    }
+  }
+
+  .pickup-outcomes__pie-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+  }
+
+  .pickup-outcomes__pie {
     display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .pickup-outcomes__slice {
+    stroke: var(--color-home-bg);
+    stroke-width: 2;
+    cursor: pointer;
+    transition:
+      opacity var(--dur-fast) var(--ease-soft),
+      filter var(--dur-fast) var(--ease-soft);
+  }
+
+  .pickup-outcomes__slice--ok {
+    fill: var(--outcome-ok);
+  }
+
+  .pickup-outcomes__slice--traveller {
+    fill: var(--outcome-traveller);
+  }
+
+  .pickup-outcomes__slice--operator {
+    fill: var(--outcome-operator);
+  }
+
+  .pickup-outcomes__slice:focus-visible {
+    outline: 2px solid var(--color-home-ink);
+    outline-offset: 3px;
+  }
+
+  .pickup-outcomes[data-segment='ok'] .pickup-outcomes__slice:not(.pickup-outcomes__slice--ok),
+  .pickup-outcomes[data-segment='traveller'] .pickup-outcomes__slice:not(.pickup-outcomes__slice--traveller),
+  .pickup-outcomes[data-segment='operator'] .pickup-outcomes__slice:not(.pickup-outcomes__slice--operator) {
+    opacity: 0.28;
+  }
+
+  .pickup-outcomes[data-segment='ok'] .pickup-outcomes__slice--ok,
+  .pickup-outcomes[data-segment='traveller'] .pickup-outcomes__slice--traveller,
+  .pickup-outcomes[data-segment='operator'] .pickup-outcomes__slice--operator {
+    opacity: 1;
+    filter: brightness(1.05);
+  }
+
+  .pickup-outcomes__hole {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 42%;
+    transform: translate(-50%, -50%);
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 0.15rem;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .pickup-outcomes__center {
+    margin: 0;
     font-family: var(--font-home-display);
-    font-size: clamp(2rem, 5vw, 2.75rem);
+    font-size: clamp(1.65rem, 4vw, 2rem);
     font-weight: 700;
     line-height: 1;
     letter-spacing: -0.03em;
     color: var(--color-home-ink);
   }
 
-  .pickup-outcomes__key-label {
-    display: block;
-    margin-top: 0.2rem;
+  .pickup-outcomes__center-sub {
+    margin: 0;
+    max-width: 9ch;
     font-family: var(--font-home);
-    font-size: 0.875rem;
-    line-height: 1.35;
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    line-height: 1.25;
+    text-transform: uppercase;
     color: var(--color-home-muted);
   }
 
-  .pickup-outcomes__unfulfilled {
-    display: grid;
-    gap: var(--space-2);
-    position: relative;
-    padding-top: 0.15rem;
+  .pickup-outcomes[data-segment='traveller'] .pickup-outcomes__center {
+    color: var(--outcome-traveller);
   }
 
-  .pickup-outcomes__unfulfilled-head {
-    display: grid;
-    gap: var(--space-2);
-    position: relative;
-    padding-top: 0.5rem;
+  .pickup-outcomes[data-segment='operator'] .pickup-outcomes__center {
+    color: var(--outcome-operator);
   }
 
-  .pickup-outcomes__bracket {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 0.65rem;
-    border: 1px solid var(--color-home-muted);
-    border-bottom: none;
-    border-radius: 4px 4px 0 0;
-    opacity: 0.55;
+  .pickup-outcomes[data-segment='ok'] .pickup-outcomes__center {
+    color: var(--outcome-ok);
   }
 
-  .pickup-outcomes__unfulfilled-value {
-    font-family: var(--font-home-display);
-    font-size: clamp(1.35rem, 3vw, 1.65rem);
-    font-weight: 700;
-    line-height: 1.2;
-    color: var(--color-home-ink);
-  }
-
-  .pickup-outcomes__unfulfilled-note {
+  .pickup-outcomes__note {
     margin: 0;
+    min-height: 2.4em;
+    max-width: 22ch;
     font-family: var(--font-home);
     font-size: 0.8125rem;
     line-height: 1.4;
+    text-align: center;
     color: var(--color-home-muted);
-  }
-
-  .pickup-outcomes__unfulfilled-split {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-3);
-  }
-
-  @media (max-width: 479px) {
-    .pickup-outcomes__unfulfilled-split {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .pickup-outcomes__readout {
-    margin: var(--space-2) 0 0;
-    font-family: var(--font-home);
-    font-size: 0.8125rem;
-    line-height: 1.45;
-    color: var(--color-home-muted);
-    min-height: 1.25rem;
+    text-wrap: pretty;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .pickup-outcomes__seg {
+    .pickup-outcomes__slice {
       transition: opacity var(--dur-fast) var(--ease-soft);
     }
   }

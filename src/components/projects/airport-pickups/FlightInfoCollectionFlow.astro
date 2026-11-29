@@ -1,6 +1,6 @@
 ---
 import type { ImageMetadata } from 'astro';
-import PhoneMockup from '../../case/PhoneMockup.astro';
+import ScreenRail from '../../case/ScreenRail.astro';
 
 interface Step {
   src: ImageMetadata;
@@ -13,12 +13,9 @@ interface Props {
   alternate: Step[];
   /** Same-day flight already on MakeMyTrip for this airport. */
   prefill?: Step;
-  /** Width of each phone in the flow, in pixels. */
-  phoneWidth?: number;
 }
 
-const { primary, alternate, prefill, phoneWidth = 250 } = Astro.props;
-const phoneHeight = Math.round(phoneWidth * (1387.5 / 667.359));
+const { primary, alternate, prefill } = Astro.props;
 ---
 
 <figure class="flight-info-flow" aria-labelledby="flight-info-flow-title">
@@ -31,56 +28,14 @@ const phoneHeight = Math.round(phoneWidth * (1387.5 / 667.359));
   </p>
 
   <div class="flight-info-flow__plate">
-    <p class="flight-info-flow__path-label">Enter flight number or PNR</p>
-    <ol class="flight-info-flow__row" aria-label="Type the flight number">
-      {
-        primary.map((step, index) => (
-          <>
-            <li class="flight-info-flow__step">
-              <PhoneMockup
-                image={step.src}
-                alt={step.alt}
-                width={phoneWidth}
-                height={phoneHeight}
-                eager={index === 0}
-              />
-              <figcaption class="flight-info-flow__caption">{step.caption}</figcaption>
-            </li>
-            {index < primary.length - 1 ? (
-              <li class="flight-info-flow__arrow" aria-hidden="true" />
-            ) : null}
-          </>
-        ))
-      }
-    </ol>
+    <ScreenRail screens={primary} eager />
 
     <div class="flight-info-flow__fork" aria-label="Alternative when you do not have the number">
       <p class="flight-info-flow__fork-quote">Who would even remember flight number??</p>
       <p class="flight-info-flow__fork-link">Don’t remember? <strong>Find your flight</strong></p>
     </div>
 
-    <p class="flight-info-flow__path-label">Find your flight</p>
-    <ol class="flight-info-flow__row" aria-label="Search and choose your flight">
-      {
-        alternate.map((step, index) => (
-          <>
-            <li class="flight-info-flow__step">
-              <PhoneMockup
-                image={step.src}
-                alt={step.alt}
-                width={phoneWidth}
-                height={phoneHeight}
-                eager={false}
-              />
-              <figcaption class="flight-info-flow__caption">{step.caption}</figcaption>
-            </li>
-            {index < alternate.length - 1 ? (
-              <li class="flight-info-flow__arrow" aria-hidden="true" />
-            ) : null}
-          </>
-        ))
-      }
-    </ol>
+    <ScreenRail screens={alternate} />
 
     {
       prefill ? (
@@ -88,29 +43,19 @@ const phoneHeight = Math.round(phoneWidth * (1387.5 / 667.359));
           <div class="flight-info-flow__divider" role="separator">
             <span class="flight-info-flow__divider-label">Or</span>
           </div>
-          <p class="flight-info-flow__path-label">Already booked a flight with us</p>
-          <p class="flight-info-flow__path-note">
-            Same day and airport—we find the flight booking and ask you to add it—no typing.
-          </p>
-          <ol class="flight-info-flow__row flight-info-flow__row--solo" aria-label="Prefilled flight from MakeMyTrip">
-            <li class="flight-info-flow__step">
-              <PhoneMockup image={prefill.src} alt={prefill.alt} width={phoneWidth} height={phoneHeight} />
-              <figcaption class="flight-info-flow__caption">{prefill.caption}</figcaption>
-            </li>
-          </ol>
+          <p class="flight-info-flow__path-note">Same day, same airport—confirm and add. No typing.</p>
+          <ScreenRail screens={[prefill]} />
         </>
       ) : null
     }
 
-    <p class="flight-info-flow__join">
-      {prefill ? 'Every path syncs the flight on review—then pay.' : 'Both paths sync the flight on review—then pay.'}
-    </p>
+    <p class="flight-info-flow__join">{prefill ? 'Any path—then pay.' : 'Either path—then pay.'}</p>
   </div>
 </figure>
 
 <style>
   .flight-info-flow {
-    margin: var(--space-3) 0 0;
+    margin: 0;
   }
 
   .flight-info-flow__sr {
@@ -133,13 +78,8 @@ const phoneHeight = Math.round(phoneWidth * (1387.5 / 667.359));
     box-shadow: none;
   }
 
-  .flight-info-flow__path-label {
-    margin: 0;
-    font-size: 0.6875rem;
-    font-weight: 500;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-    color: var(--color-home-muted);
+  .flight-info-flow__plate :global(.screen-rail-wrap) {
+    margin-top: 0;
   }
 
   .flight-info-flow__path-note {
@@ -171,68 +111,6 @@ const phoneHeight = Math.round(phoneWidth * (1387.5 / 667.359));
     letter-spacing: 0.07em;
     text-transform: uppercase;
     color: var(--color-home-muted);
-  }
-
-  .flight-info-flow__row--solo {
-    padding-bottom: 0;
-  }
-
-  .flight-info-flow__row {
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: center;
-    gap: 0;
-    margin: 0;
-    padding: 0 0 var(--space-2);
-    list-style: none;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scrollbar-width: thin;
-  }
-
-  .flight-info-flow__step {
-    flex: 0 0 auto;
-    display: grid;
-    gap: 8px;
-    align-self: flex-start;
-    width: min(258px, 68vw);
-    scroll-snap-align: start;
-  }
-
-  .flight-info-flow__caption {
-    margin: 0;
-    max-width: 22ch;
-    font-size: var(--case-body);
-    line-height: 1.45;
-    color: var(--color-home-muted);
-  }
-
-  .flight-info-flow__arrow {
-    flex: 0 0 28px;
-    align-self: center;
-    height: 2px;
-    margin-top: -2.5rem;
-    background: linear-gradient(
-      to right,
-      transparent 0%,
-      var(--color-home-muted) 35%,
-      var(--color-home-muted) 65%,
-      transparent 100%
-    );
-    position: relative;
-    list-style: none;
-  }
-
-  .flight-info-flow__arrow::after {
-    content: '';
-    position: absolute;
-    right: 2px;
-    top: 50%;
-    width: 8px;
-    height: 8px;
-    border-right: 2px solid var(--color-home-muted);
-    border-bottom: 2px solid var(--color-home-muted);
-    transform: translateY(-50%) rotate(-45deg);
   }
 
   .flight-info-flow__fork {
@@ -273,11 +151,5 @@ const phoneHeight = Math.round(phoneWidth * (1387.5 / 667.359));
     line-height: 1.5;
     color: var(--color-home-muted);
     border: none;
-  }
-
-  @media (max-width: 639px) {
-    .flight-info-flow__arrow {
-      flex-basis: 16px;
-    }
   }
 </style>

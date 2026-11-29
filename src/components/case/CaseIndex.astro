@@ -50,7 +50,7 @@ const { sections } = Astro.props;
   .case-index.is-open {
     z-index: 92;
     align-items: stretch;
-    width: min(17.75rem, calc(100vw - 40px));
+    width: min(17.75rem, calc(100vw - 2 * var(--shell-pad)));
     max-height: min(72vh, 36rem);
     overflow: auto;
     overscroll-behavior: contain;

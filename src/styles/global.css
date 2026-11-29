@@ -65,7 +65,7 @@ body::before {
   width: min(100%, 740px);
   margin-inline: auto;
   min-height: 100vh;
-  padding: 48px;
+  padding: var(--shell-pad);
 }
 
 /* Project pages only. min(100%, …) keeps a phone at the viewport width. */
@@ -501,12 +501,6 @@ html:has(body.page-home) {
 
 .motion-delay-3 {
   animation-delay: 360ms;
-}
-
-@media (min-width: 768px) {
-  .home-shell {
-    padding: 96px;
-  }
 }
 
 @media (max-width: 860px) {

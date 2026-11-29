@@ -149,7 +149,7 @@ const { defaultLine } = Astro.props;
     left: 50%;
     bottom: calc(100% + 8px);
     min-width: 150px;
-    max-width: min(250px, calc(100vw - 48px));
+    max-width: min(250px, calc(100vw - 2 * var(--shell-pad)));
     padding: 11px 14px;
     border: 1px solid var(--bubble-border);
     border-radius: 10px;

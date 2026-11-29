@@ -7,6 +7,8 @@
 
 **Source:** Copy in `AirportCaseStudy.astro`; catalog in `airport-pickups.mdx`.
 
+**Voice:** **Booker** / bookers in the booking flow and in cancellation metrics. **Traveller** when the story is landing, pickup, or day-of-trip (e.g. timing vignettes in `open`).
+
 ---
 
 ## The story in one breath
@@ -25,7 +27,7 @@ MakeMyTrip **already knew flight times**. I helped tie the cab to **when you lan
 
 1. **Hook** — Cab time and flight time are not the same thing.
 2. **Before** — Old path: no flight on review, fixed cab time.
-3. **Numbers** — Most trips happen. When they fail, the traveller usually cancels—not the company saying no.
+3. **Numbers** — Most trips happen. When they fail, bookers usually cancel—not the company saying no.
 4. **Problem** — Flight moves. Cab time stays. Four cases where timing breaks.
 5. **Turn** — We already track flights. The cab can wait on the flight.
 7. **Touchpoint** — Landing vs review for flight number; parallel pros/cons; review shipped.
@@ -44,7 +46,7 @@ MakeMyTrip **already knew flight times**. I helped tie the cab to **when you lan
 |-------------|--------|
 | 80% served | Check exact meaning and date range before publishing. |
 | 20% not served | Same. |
-| 85% of those: traveller cancelled | Same. Points to timing, not only “no cab.” |
+| 85% of those: booker cancelled | Same. Points to timing, not only “no cab.” |
 | 15%: operator said no | Smaller slice. |
 | Fewer cancellations after ship | **Not proven yet.** Say what we hoped, not what we measured. |
 
@@ -145,7 +147,7 @@ Assets: `src/assets/projects/airport-pickups/flow-01` … `flow-12`.
 
 **Layout:** Segmented bar (80 / 17 / 3) with callout keys and bracket for 20 unfulfilled. Hover or focus on bar segments or labels updates the total readout and readout line.
 
-**Scroll line:** Most trips happen. Of the rest, travellers cancel more than ops says no.
+**Scroll line:** Most trips happen. Of the rest, bookers cancel more than ops says no.
 
 **On page (metrics):**
 
@@ -160,7 +162,7 @@ Assets: `src/assets/projects/airport-pickups/flow-01` … `flow-12`.
 
 | Value | Label |
 |------:|-------|
-| 85% | Traveller cancelled |
+| 85% | Booker cancelled |
 | 15% | Operator said no |
 
 **Extra line (optional):** That split said the pain was often **timing**, not only “no driver.”
@@ -316,7 +318,7 @@ On a wide screen you can type the flight or confirm one we already found.
 |------|------|
 | `pickups` | The cab had a time. The flight did not. |
 | `flow` | Before, review never moved cab time with the flight. |
-| `numbers` | Most trips happen. Of the rest, travellers cancel more than ops. |
+| `numbers` | Most trips happen. Of the rest, bookers cancel more than ops. |
 | `open` | Working hypothesis—fixed pickup vs moving flight, three ways it breaks. |
 | `move` | We already tracked flights—I tied the cab to landing. |
 | `touchpoint` | Collect at review—less input before the list, later in the funnel. |
