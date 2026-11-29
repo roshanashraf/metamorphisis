@@ -1,179 +1,113 @@
-<article class="hypothesis-callout" aria-labelledby="open-title">
-  <div class="hypothesis-callout__panel">
-    <span class="hypothesis-callout__bulb" aria-hidden="true">
-      <span class="hypothesis-callout__glow"></span>
-      <svg class="hypothesis-callout__bulb-svg" viewBox="0 0 48 56" focusable="false">
+<article class="hypothesis" aria-labelledby="open-title">
+  <div class="hypothesis__card">
+    <span class="hypothesis__bulb" aria-hidden="true">
+      <span class="hypothesis__glow"></span>
+      <svg class="hypothesis__bulb-svg" viewBox="0 0 48 56" focusable="false">
         <defs>
-          <linearGradient id="cancel-bulb-glass" x1="0.25" y1="0" x2="0.85" y2="1">
+          <linearGradient id="hypothesis-bulb-glass" x1="0.3" y1="0" x2="0.75" y2="1">
             <stop offset="0%" stop-color="#fffde7" />
-            <stop offset="45%" stop-color="#ffd54f" />
-            <stop offset="100%" stop-color="#f9a825" />
+            <stop offset="42%" stop-color="#ffe082" />
+            <stop offset="100%" stop-color="#ffb300" />
           </linearGradient>
-          <linearGradient id="cancel-bulb-base" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#9e9e9e" />
-            <stop offset="100%" stop-color="#616161" />
-          </linearGradient>
-          <filter id="cancel-bulb-shadow" x="-30%" y="-30%" width="160%" height="160%">
-            <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.2" />
-          </filter>
         </defs>
-        <ellipse
-          class="hypothesis-callout__halo"
-          cx="24"
-          cy="22"
-          rx="18"
-          ry="20"
-          fill="#fff59d"
-          opacity="0.35"
+        <path
+          fill="url(#hypothesis-bulb-glass)"
+          d="M24 4c-9.4 0-17 7.2-17 16.1 0 5.8 2.9 10.2 6.8 13.8 1.8 1.7 2.9 3.5 3.3 5.7h13.8c.4-2.2 1.5-4 3.3-5.7 3.9-3.6 6.8-8 6.8-13.8C41 11.2 33.4 4 24 4z"
         />
-        <g class="hypothesis-callout__bulb-body" filter="url(#cancel-bulb-shadow)">
-          <path
-            fill="url(#cancel-bulb-glass)"
-            d="M24 4c-9.4 0-17 7.2-17 16.1 0 5.8 2.9 10.2 6.8 13.8 1.8 1.7 2.9 3.5 3.3 5.7h13.8c.4-2.2 1.5-4 3.3-5.7 3.9-3.6 6.8-8 6.8-13.8C41 11.2 33.4 4 24 4z"
-          />
-          <path
-            fill="#fff9c4"
-            opacity="0.6"
-            d="M14 18c2.5-4.5 6.8-7.2 12-7.5-8.5.8-13.5 5.5-14.8 10.8 1.4-1.5 2.4-2.2 2.8-3.3z"
-          />
-          <rect x="14" y="40" width="20" height="6" rx="2" fill="url(#cancel-bulb-base)" />
-          <rect x="16" y="46" width="16" height="4" rx="1" fill="#424242" />
-          <path fill="#fdd835" d="M19 51h10v2.5H19z" />
-        </g>
+        <path
+          fill="#fff9c4"
+          opacity="0.7"
+          d="M15 15.5c2-3.4 5.6-5.6 10.2-5.8-6.6.7-10.8 4.2-12 8.4.9-.8 1.5-1.5 1.8-2.6z"
+        />
+        <rect x="17" y="41" width="14" height="4.5" rx="1.4" fill="#bdbdbd" />
+        <rect x="18.5" y="46.2" width="11" height="3" rx="1" fill="#757575" />
       </svg>
     </span>
-    <h2 class="case-section hypothesis-callout__title" id="open-title">
-      What if we collect flight info and sync cab pickup time to flight landing time?
-    </h2>
+    <div class="hypothesis__copy">
+      <p class="hypothesis__overline">What if</p>
+      <h2 class="hypothesis__title" id="open-title">We sync the cab pickup time to the flight landing time.</h2>
+    </div>
   </div>
 </article>
 
 <style>
-  .hypothesis-callout {
+  .hypothesis {
     width: 100%;
-    max-width: min(52rem, 100%);
   }
 
-  .hypothesis-callout__panel {
+  .hypothesis__card {
     display: flex;
-    align-items: flex-start;
-    gap: var(--space-4);
-    padding: var(--space-4) var(--space-5);
-    border-radius: 1.5rem;
-    background: var(--color-airport-mint);
-    color: var(--color-home-ink);
+    align-items: center;
+    gap: clamp(1rem, 3vw, 1.75rem);
+    padding: 1.65rem 1.75rem;
+    border-radius: 1.75rem;
+    background: #0c0c0c;
+    color: #f7f7f5;
   }
 
   @media (min-width: 640px) {
-    .hypothesis-callout__panel {
-      align-items: center;
-      padding: var(--space-5) var(--space-6);
-      gap: var(--space-5);
+    .hypothesis__card {
+      padding: 1.85rem 2.25rem;
+      border-radius: 2rem;
     }
   }
 
-  html[data-theme='dark'] .hypothesis-callout__panel {
-    background: color-mix(in srgb, var(--color-airport-mint) 88%, var(--color-home-plate));
+  html[data-theme='dark'] .hypothesis__card {
+    background: #111111;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, #f7f7f5 16%, transparent);
   }
 
-  .hypothesis-callout__bulb {
+  .hypothesis__bulb {
     position: relative;
     flex-shrink: 0;
     line-height: 0;
   }
 
-  .hypothesis-callout__glow {
+  .hypothesis__glow {
     position: absolute;
     left: 50%;
-    top: 42%;
-    width: 4.5rem;
-    height: 4.5rem;
-    transform: translate(-50%, -50%);
+    top: 36%;
+    width: 4.25rem;
+    height: 4.25rem;
     border-radius: 50%;
-    background: radial-gradient(circle, #fff176 0%, #ffca28 35%, transparent 72%);
-    opacity: 0.55;
-    animation: hypothesis-bulb-halo 2.8s var(--ease-soft) infinite;
+    background: radial-gradient(circle, rgba(255, 236, 120, 0.95) 0%, rgba(255, 193, 7, 0.45) 32%, transparent 70%);
+    transform: translate(-50%, -50%);
     pointer-events: none;
   }
 
-  .hypothesis-callout__bulb-svg {
+  .hypothesis__bulb-svg {
     position: relative;
     z-index: 1;
     display: block;
-    width: clamp(2.5rem, 6vw, 3.25rem);
+    width: 2.35rem;
     height: auto;
-    filter: drop-shadow(0 0 6px rgba(255, 193, 7, 0.45));
-    animation: hypothesis-bulb-shine 2.8s var(--ease-soft) infinite;
+    filter: drop-shadow(0 0 8px rgba(255, 213, 79, 0.55));
   }
 
-  .hypothesis-callout__halo {
-    transform-origin: 24px 22px;
-    animation: hypothesis-bulb-svg-halo 2.8s var(--ease-soft) infinite;
-  }
-
-  .hypothesis-callout__title {
-    margin: 0;
+  .hypothesis__copy {
+    display: grid;
+    gap: 0.35rem;
     min-width: 0;
+  }
+
+  .hypothesis__overline {
+    margin: 0;
+    font-family: var(--font-home);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.3;
+    color: color-mix(in srgb, #f7f7f5 62%, transparent);
+  }
+
+  .hypothesis__title {
+    margin: 0;
     font-family: var(--font-home-display);
-    font-size: clamp(1.35rem, 3.2vw, 2rem);
     font-weight: 400;
-    line-height: 1.25;
-    letter-spacing: -0.02em;
+    font-size: clamp(1.45rem, 3.6vw, 2rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: #f7f7f5;
     text-wrap: balance;
-  }
-
-  @keyframes hypothesis-bulb-halo {
-    0%,
-    100% {
-      opacity: 0.4;
-      transform: translate(-50%, -50%) scale(0.92);
-    }
-    50% {
-      opacity: 0.95;
-      transform: translate(-50%, -50%) scale(1.12);
-    }
-  }
-
-  @keyframes hypothesis-bulb-shine {
-    0%,
-    100% {
-      filter: drop-shadow(0 0 5px rgba(255, 193, 7, 0.4)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.15));
-    }
-    50% {
-      filter: drop-shadow(0 0 16px rgba(255, 235, 59, 0.95)) drop-shadow(0 0 28px rgba(255, 193, 7, 0.55))
-        drop-shadow(0 2px 4px rgba(0, 0, 0, 0.18));
-    }
-  }
-
-  @keyframes hypothesis-bulb-svg-halo {
-    0%,
-    100% {
-      opacity: 0.25;
-      transform: scale(0.95);
-    }
-    50% {
-      opacity: 0.55;
-      transform: scale(1.08);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hypothesis-callout__glow,
-    .hypothesis-callout__bulb-svg,
-    .hypothesis-callout__halo {
-      animation: none;
-    }
-
-    .hypothesis-callout__glow {
-      opacity: 0.5;
-    }
-
-    .hypothesis-callout__bulb-svg {
-      filter: drop-shadow(0 0 8px rgba(255, 193, 7, 0.55));
-    }
-
-    .hypothesis-callout__halo {
-      opacity: 0.4;
-    }
   }
 </style>
