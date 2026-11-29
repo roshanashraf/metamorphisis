@@ -1,0 +1,451 @@
+---
+
+const outcomes = [
+  { title: 'Flight early', line: 'Traveller waits on the cab.' },
+  { title: 'Flight late', line: 'Cab comes before they are ready.' },
+  { title: 'Booked for now', line: 'Cab may beat the flight.' },
+];
+
+const timeMarks = [
+  { label: '2:00', pos: 'var(--time-200)' },
+  { label: '2:30', pos: 'var(--time-230)' },
+  { label: '3:00', pos: 'var(--time-300)' },
+];
+---
+
+<article class="cancel-timing" aria-labelledby="open-title">
+  <header class="cancel-timing__intro">
+    <div class="cancel-timing__meta">
+      <p class="cancel-timing__eyebrow">
+        <span class="cancel-timing__eyebrow-dot" aria-hidden="true"></span>
+        17 booker cancellations
+      </p>
+      <span class="cancel-timing__tag">Working hypothesis</span>
+    </div>
+    <h2 class="case-section cancel-timing__headline" id="open-title">
+      Flight times change. Cab pickup doesn&rsquo;t.
+    </h2>
+    <p class="cancel-timing__lede">
+      Pickup is set at search; landing keeps moving. That gap is one reason bookings fall through—not the only
+      one.
+    </p>
+  </header>
+
+  <figure class="cancel-timing__viz">
+    <figcaption class="cancel-timing__sr">
+      Example: flight expected at 2:00 PM moves to 3:00 PM while cab pickup stays at 2:30 PM, leaving a
+      thirty-minute mismatch before the traveller lands.
+    </figcaption>
+
+    <div class="cancel-timing__plot" role="group" aria-labelledby="cancel-timing-viz-label">
+      <p id="cancel-timing-viz-label" class="cancel-timing__plot-title">Illustrative scenario</p>
+
+      <div class="cancel-timing__scale" aria-hidden="true">
+        {timeMarks.map(({ label, pos }) => (
+          <span class="cancel-timing__tick-label" style={`left: ${pos}`}>
+            {label}
+          </span>
+        ))}
+        <ul class="cancel-timing__guides">
+          {timeMarks.map(({ pos }) => (
+            <li class="cancel-timing__guide" style={`left: ${pos}`} />
+          ))}
+        </ul>
+        <div
+          class="cancel-timing__shade"
+          style="left: var(--time-230); width: calc(var(--time-300) - var(--time-230))"
+        />
+      </div>
+
+      <ul class="cancel-timing__lanes" role="list">
+        <li class="cancel-timing__lane">
+          <span class="cancel-timing__lane-name">Flight</span>
+          <div class="cancel-timing__lane-track">
+            <span class="cancel-timing__dot cancel-timing__dot--hollow" style="left: var(--time-200)"></span>
+            <svg
+              class="cancel-timing__shift"
+              style="left: var(--time-200); width: calc(var(--time-300) - var(--time-200))"
+              viewBox="0 0 100 8"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path d="M0 4 H92" stroke="currentColor" stroke-width="1.5" fill="none" />
+              <path d="M100 4 L92 1 V7 Z" fill="currentColor" />
+            </svg>
+            <span class="cancel-timing__dot cancel-timing__dot--solid" style="left: var(--time-300)"></span>
+            <span class="cancel-timing__hint cancel-timing__hint--start" style="left: var(--time-200)">Was 2:00</span>
+            <span class="cancel-timing__hint" style="left: var(--time-300)">Now 3:00</span>
+          </div>
+        </li>
+        <li class="cancel-timing__lane">
+          <span class="cancel-timing__lane-name">Cab</span>
+          <div class="cancel-timing__lane-track">
+            <span class="cancel-timing__dot cancel-timing__dot--cab" style="left: var(--time-230)"></span>
+            <span class="cancel-timing__hint" style="left: var(--time-230)">Still 2:30</span>
+          </div>
+        </li>
+      </ul>
+
+      <p class="cancel-timing__gap-note">
+        <span class="cancel-timing__gap-mark" aria-hidden="true"></span>
+        30 minutes between pickup and delayed landing
+      </p>
+    </div>
+  </figure>
+
+  <section class="cancel-timing__outcomes" aria-labelledby="cancel-timing-outcomes-title">
+    <h3 class="cancel-timing__outcomes-title" id="cancel-timing-outcomes-title">Three ways it breaks</h3>
+    <ul class="cancel-timing__outcome-list" role="list">
+      {
+        outcomes.map((item) => (
+          <li class="cancel-timing__outcome">
+            <p class="cancel-timing__outcome-line">
+              <span class="cancel-timing__outcome-title">{item.title}</span>
+              <span class="cancel-timing__outcome-sep" aria-hidden="true">—</span>
+              {item.line}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</article>
+
+<style>
+  .cancel-timing {
+    --ct-accent: #d97706;
+    --ct-accent-soft: color-mix(in srgb, #d97706 12%, var(--color-home));
+    --ct-ink: var(--color-home-ink);
+    --ct-muted: var(--color-home-muted);
+    --time-200: 0%;
+    --time-230: 50%;
+    --time-300: 100%;
+
+    display: grid;
+    gap: var(--space-4);
+    width: 100%;
+    max-width: 40rem;
+  }
+
+  html[data-theme='dark'] .cancel-timing {
+    --ct-accent-soft: color-mix(in srgb, var(--color-orange) 20%, var(--color-home-plate));
+  }
+
+  .cancel-timing__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .cancel-timing__intro {
+    display: grid;
+    gap: var(--space-2);
+    max-width: 34rem;
+  }
+
+  .cancel-timing__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .cancel-timing__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0;
+    font-family: var(--font-home);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ct-accent);
+  }
+
+  .cancel-timing__eyebrow-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ct-accent);
+    flex-shrink: 0;
+  }
+
+  .cancel-timing__tag {
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-family: var(--font-home);
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ct-muted);
+    background: var(--color-home-plate);
+  }
+
+  .cancel-timing__headline {
+    margin: 0;
+    font-size: clamp(1.85rem, 4.2vw, 2.75rem);
+    text-wrap: balance;
+    max-width: 20ch;
+  }
+
+  .cancel-timing__lede {
+    margin: 0;
+    font-family: var(--font-home);
+    font-size: var(--case-body);
+    line-height: 1.5;
+    color: var(--ct-muted);
+    text-wrap: pretty;
+  }
+
+  .cancel-timing__viz {
+    margin: 0;
+    width: 100%;
+  }
+
+  .cancel-timing__plot {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    border-radius: 12px;
+    border: 1px solid var(--color-home-rule);
+    background: var(--color-home-plate);
+  }
+
+  .cancel-timing__plot-title {
+    margin: 0;
+    font-family: var(--font-home);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ct-muted);
+  }
+
+  .cancel-timing__scale {
+    position: relative;
+    height: 1.25rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .cancel-timing__tick-label {
+    position: absolute;
+    transform: translateX(-50%);
+    font-family: var(--font-home);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: var(--ct-muted);
+  }
+
+  .cancel-timing__tick-label:first-of-type {
+    transform: translateX(0);
+  }
+
+  .cancel-timing__tick-label:last-of-type {
+    transform: translateX(-100%);
+  }
+
+  .cancel-timing__guides {
+    position: absolute;
+    top: 1.35rem;
+    bottom: -8.5rem;
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    pointer-events: none;
+  }
+
+  .cancel-timing__guide {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-left: 1px dashed color-mix(in srgb, var(--ct-muted) 35%, transparent);
+  }
+
+  .cancel-timing__guide:first-child {
+    transform: none;
+  }
+
+  .cancel-timing__guide:last-child {
+    transform: translateX(-100%);
+  }
+
+  .cancel-timing__shade {
+    position: absolute;
+    top: 1.35rem;
+    bottom: -8.5rem;
+    background: var(--ct-accent-soft);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .cancel-timing__lanes {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: var(--space-3);
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cancel-timing__lane {
+    display: grid;
+    grid-template-columns: 3.25rem minmax(0, 1fr);
+    gap: var(--space-2);
+    align-items: start;
+  }
+
+  .cancel-timing__lane-name {
+    padding-top: 0.15rem;
+    font-family: var(--font-home);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--ct-ink);
+  }
+
+  .cancel-timing__lane-track {
+    position: relative;
+    min-height: 2.75rem;
+    padding-bottom: 1.35rem;
+    border-top: 1px solid color-mix(in srgb, var(--ct-ink) 18%, transparent);
+  }
+
+  .cancel-timing__dot {
+    position: absolute;
+    top: 0;
+    width: 10px;
+    height: 10px;
+    margin-top: -5px;
+    margin-left: -5px;
+    border-radius: 50%;
+    transform: translateX(-50%);
+  }
+
+  .cancel-timing__dot--hollow {
+    border: 2px solid var(--ct-ink);
+    background: var(--color-home-plate);
+  }
+
+  .cancel-timing__dot--solid {
+    background: var(--ct-ink);
+  }
+
+  .cancel-timing__dot--cab {
+    background: var(--ct-accent);
+  }
+
+  .cancel-timing__shift {
+    position: absolute;
+    top: -3px;
+    height: 8px;
+    color: var(--ct-ink);
+    overflow: visible;
+  }
+
+  .cancel-timing__hint {
+    position: absolute;
+    top: 0.65rem;
+    transform: translateX(-50%);
+    font-family: var(--font-home);
+    font-size: 0.6875rem;
+    line-height: 1.3;
+    color: var(--ct-muted);
+    white-space: nowrap;
+  }
+
+  .cancel-timing__hint--start {
+    transform: translateX(0);
+  }
+
+  .cancel-timing__gap-note {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    font-family: var(--font-home);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--ct-accent);
+  }
+
+  .cancel-timing__gap-mark {
+    flex-shrink: 0;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 2px;
+    background: var(--ct-accent-soft);
+    border: 1px solid color-mix(in srgb, var(--ct-accent) 45%, transparent);
+  }
+
+  .cancel-timing__outcomes {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .cancel-timing__outcomes-title {
+    margin: 0;
+    font-family: var(--font-home);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ct-ink);
+  }
+
+  .cancel-timing__outcome-list {
+    display: grid;
+    gap: 0.65rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 640px) {
+    .cancel-timing__outcome-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-3);
+    }
+  }
+
+  .cancel-timing__outcome-line {
+    margin: 0;
+    font-family: var(--font-home);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--ct-muted);
+    text-wrap: pretty;
+  }
+
+  .cancel-timing__outcome-title {
+    font-weight: 600;
+    color: var(--ct-ink);
+  }
+
+  .cancel-timing__outcome-sep {
+    margin-inline: 0.15em;
+    color: color-mix(in srgb, var(--ct-muted) 70%, transparent);
+  }
+
+  @media (max-width: 639px) {
+    .cancel-timing__outcome-line {
+      display: grid;
+      gap: 0.1rem;
+    }
+
+    .cancel-timing__outcome-sep {
+      display: none;
+    }
+
+    .cancel-timing__outcome-title {
+      display: block;
+    }
+  }
+
+</style>

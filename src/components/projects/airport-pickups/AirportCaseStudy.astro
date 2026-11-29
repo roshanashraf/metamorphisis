@@ -6,6 +6,7 @@ import CaseStudyBar from '../../case/CaseStudyBar.astro';
 import ScreenRail from '../../case/ScreenRail.astro';
 import CaseNext from '../../case/CaseNext.astro';
 import PickupNumbersScrolly from './PickupNumbersScrolly.astro';
+import PickupCancellationWhy from './PickupCancellationWhy.astro';
 import FlightTouchpointFlow from './FlightTouchpointFlow.astro';
 import FlightInfoCollectionFlow from './FlightInfoCollectionFlow.astro';
 import flow01 from '../../../assets/projects/airport-pickups/flow-01-cab-search-empty.png';
@@ -51,10 +52,10 @@ const guideDefault = 'The cab had a time. The flight did not.';
 const sections = [
   { id: 'pickups', label: 'Better airport pickups' },
   { id: 'flow', label: 'How booking worked before' },
-  { id: 'numbers', label: 'What was happening?' },
-  { id: 'open', label: 'Why are people cancelling?' },
+  { id: 'numbers', label: 'People were cancelling' },
+  { id: 'open', label: 'Flight vs cab timing' },
   { id: 'move', label: 'We already track the flight.' },
-  { id: 'touchpoint', label: 'Where to ask for the flight' },
+  { id: 'touchpoint', label: 'Where should we collect flight details?' },
   { id: 'on-booking', label: 'Highlight Flight Tracked Cab on the listing' },
   { id: 'flight-info', label: 'Flight info collection' },
   { id: 'post-booking', label: 'Post booking experience' },
@@ -208,12 +209,6 @@ const flightInfoPrefill = {
   caption: 'Confirm your flight—then Add flight.',
 };
 
-const situations = [
-  { index: '01', title: 'Flight late before takeoff', end: 'Cancel or change the booking' },
-  { index: '02', title: 'Land early', end: 'Wait or cancel' },
-  { index: '03', title: 'Late in the air', end: 'Driver may cancel' },
-  { index: '04', title: 'Booked for “now”', end: 'Keep waiting' },
-];
 
 ---
 
@@ -243,38 +238,20 @@ const situations = [
     class="story-beat pickup-block pickup-numbers-block"
     id="numbers"
     aria-labelledby="numbers-title"
-    data-guide="What was happening?"
+    data-guide="Most trips happen. Travellers cancel more than ops says no."
     data-guide-mode="work"
   >
     <PickupNumbersScrolly />
-   </section>
+  </section>
 
   <section
-    class="story-beat pickup-block"
+    class="story-beat pickup-block pickup-why-block"
     id="open"
     aria-labelledby="open-title"
-    data-guide="Why are people cancelling? Four splits—and what people do."
+    data-guide="Working hypothesis—fixed pickup vs moving flight, three ways it breaks."
     data-guide-mode="toolkit"
   >
-    <h2 class="case-section" id="open-title">Why are people cancelling?</h2>
-    <div class="pickup-prose">
-      <p>You book a cab for a set time. The flight lands on its own schedule.</p>
-      <p>When those two don’t match, people cancel, wait, or the driver cancels.</p>
-    </div>
-    <h3 class="pickup-situations__title" id="situations-title">Four times that goes wrong</h3>
-    <ol class="pickup-situations" aria-labelledby="situations-title">
-      {
-        situations.map((item) => (
-          <li>
-            <span class="pickup-situations__index">{item.index}</span>
-            <div>
-              <p class="case-subhead">{item.title}</p>
-              <p class="case-body">{item.end}</p>
-            </div>
-          </li>
-        ))
-      }
-    </ol>
+    <PickupCancellationWhy />
   </section>
 
   <section
@@ -295,15 +272,9 @@ const situations = [
     class="story-beat pickup-block"
     id="touchpoint"
     aria-labelledby="touchpoint-title"
-    data-guide="Landing would burden every trip—review fits pickup-only."
+    data-guide="Collect at review—less input before the list, later in the funnel."
     data-guide-mode="method"
   >
-    <h2 class="case-section" id="touchpoint-title">Where to ask for the flight</h2>
-    <p class="case-body">
-      Search has to work for airport pickup and airport drop. Only pickup needs a flight. A field on landing
-      would burden every drop and fight the pickup-time control. We asked on review, once they chose a cab that
-      waits on landing.
-    </p>
     <FlightTouchpointFlow />
   </section>
 
@@ -413,71 +384,12 @@ const situations = [
     gap: var(--space-4);
   }
 
-  .pickup-numbers-block {
-    justify-items: center;
+  .pickup-why-block {
+    margin-top: var(--case-gap);
   }
 
-  .pickup-numbers-block__note {
-    width: min(100%, 52rem);
-    max-width: 36ch;
-    text-align: center;
-  }
-
-  .pickup-block > .case-body,
-  .pickup-prose {
-    max-width: 42ch;
-  }
-
-  .pickup-prose {
-    display: grid;
-    gap: var(--space-4);
-  }
-
-  .pickup-prose p {
-    font-size: var(--case-body);
-    line-height: 1.65;
-    color: var(--color-home-muted);
-    text-wrap: pretty;
-  }
-
-  .pickup-situations__title {
-    margin: var(--space-5) 0 0;
-    font-family: var(--font-home-display);
-    font-size: var(--case-subhead);
-    font-weight: 400;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
-    color: var(--color-home-ink);
-    text-wrap: balance;
-  }
-
-  .pickup-situations {
-    display: grid;
-    margin-top: var(--space-3);
-  }
-
-  .pickup-situations li {
-    display: grid;
-    grid-template-columns: 3.25rem 1fr;
-    gap: var(--space-3);
-    align-items: baseline;
-    padding-block: var(--space-4);
-    border-top: 1px solid var(--color-home-rule);
-  }
-
-  .pickup-situations li:last-child {
-    border-bottom: 1px solid var(--color-home-rule);
-  }
-
-  .pickup-situations__index {
-    font-family: var(--font-home-display);
-    font-size: var(--case-subhead);
-    line-height: 1.1;
-    color: var(--color-home-muted);
-  }
-
-  .pickup-situations li .case-body {
-    margin-top: 0.35rem;
+  .pickup-why-block :global(.cancel-timing) {
+    max-width: none;
   }
 
   .pickup-move {

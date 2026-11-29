@@ -1,106 +1,111 @@
 ---
-const dotCount = 100;
-const dots = Array.from({ length: dotCount }, (_, i) => i);
----
 
-<p class="pickup-numbers-scrolly__sr-only">
-  Of all airport cab bookings, 80% were trips that happened and 20% did not. Of the 20% that did
-  not happen, 85% were traveller cancellations and 15% were operator said no.
-</p>
+<article class="pickup-outcomes" data-pickup-numbers data-segment="all" aria-labelledby="numbers-title">
+  <header class="pickup-outcomes__intro">
+    <p class="pickup-outcomes__kicker">Booking outcomes</p>
+    <h2 class="case-section pickup-outcomes__headline" id="numbers-title">
+      80 in 100 bookings are fulfilled.
+    </h2>
+    <p class="pickup-outcomes__lede">
+      The remaining 20 are cancelled by bookers or denied by operators.
+    </p>
+  </header>
 
-<div class="pickup-numbers pickup-numbers-scrolly__static">
-  <div>
-    <p class="case-metric__group-label">All airport cab bookings</p>
-    <ul class="pickup-metrics" role="list">
-      <li class="case-metric">
-        <p class="case-metric__value">80%</p>
-        <p class="case-metric__label">Trip happened</p>
-      </li>
-      <li class="case-metric">
-        <p class="case-metric__value">20%</p>
-        <p class="case-metric__label">Trip did not happen</p>
-      </li>
-    </ul>
-  </div>
-  <div>
-    <p class="case-metric__group-label">Of the 20% that did not happen</p>
-    <ul class="pickup-metrics" role="list">
-      <li class="case-metric">
-        <p class="case-metric__value">85%</p>
-        <p class="case-metric__label">Traveller cancelled</p>
-      </li>
-      <li class="case-metric">
-        <p class="case-metric__value">15%</p>
-        <p class="case-metric__label">Operator said no</p>
-      </li>
-    </ul>
-  </div>
-</div>
+  <p class="pickup-outcomes__sr">
+    Of one hundred airport pickup bookings, eighty were fulfilled, seventeen were cancelled by bookers, and
+    three were denied by operators.
+  </p>
 
-<div class="pickup-numbers-scrolly" data-pickup-numbers-scrolly data-active-step="1">
-  <div class="pickup-numbers-scrolly__layout">
-    <div class="pickup-numbers-scrolly__steps" aria-hidden="true">
-      <div class="pickup-numbers-scrolly__step" data-step="1"></div>
-      <div class="pickup-numbers-scrolly__step" data-step="2"></div>
-      <div class="pickup-numbers-scrolly__step" data-step="3"></div>
-      <div class="pickup-numbers-scrolly__step" data-step="4"></div>
+  <div class="pickup-outcomes__chart" role="img" aria-labelledby="numbers-title">
+    <p class="pickup-outcomes__total" data-pickup-numbers-value>100 bookings</p>
+
+    <div class="pickup-outcomes__bar" role="group" aria-label="Booking outcomes out of 100">
+      <button
+        type="button"
+        class="pickup-outcomes__seg pickup-outcomes__seg--ok"
+        data-segment="ok"
+        aria-pressed="false"
+        aria-label="80 fulfilled"
+      ></button>
+      <button
+        type="button"
+        class="pickup-outcomes__seg pickup-outcomes__seg--traveller"
+        data-segment="traveller"
+        aria-pressed="false"
+        aria-label="17 cancelled by bookers"
+      ></button>
+      <button
+        type="button"
+        class="pickup-outcomes__seg pickup-outcomes__seg--operator"
+        data-segment="operator"
+        aria-pressed="false"
+        aria-label="3 denied by operators"
+      ></button>
     </div>
 
-    <div class="pickup-numbers-scrolly__stage">
-      <div class="pickup-numbers-scrolly__copy">
-        <p class="pickup-numbers-scrolly__line" data-line="1">Of all airport cab bookings</p>
-        <p class="pickup-numbers-scrolly__line" data-line="2">
-          <span class="pickup-numbers-scrolly__emph">80%</span> — trip happened
-        </p>
-        <p class="pickup-numbers-scrolly__line" data-line="3">
-          Of the <span class="pickup-numbers-scrolly__emph">20%</span> that did not happen
-        </p>
-        <p class="pickup-numbers-scrolly__line" data-line="4">
-          <span class="pickup-numbers-scrolly__emph">85%</span> traveller cancelled
-        </p>
-        <p class="pickup-numbers-scrolly__line pickup-numbers-scrolly__line--sub" data-line="5">
-          <span class="pickup-numbers-scrolly__emph">15%</span> operator said no
-        </p>
+    <div class="pickup-outcomes__keys">
+      <div class="pickup-outcomes__key pickup-outcomes__key--ok">
+        <span class="pickup-outcomes__tick pickup-outcomes__tick--ok" aria-hidden="true"></span>
+        <button type="button" class="pickup-outcomes__key-btn" data-segment="ok" aria-pressed="false">
+          <span class="pickup-outcomes__key-value">80</span>
+          <span class="pickup-outcomes__key-label">Fulfilled</span>
+        </button>
       </div>
 
-      <div class="pickup-numbers-scrolly__viz">
-        <div class="pickup-numbers-scrolly__grid-wrap" aria-hidden="true">
-          <div class="pickup-numbers-scrolly__band"></div>
-          <div class="pickup-numbers-scrolly__grid">
-            {dots.map((i) => (
-              <span class="pickup-numbers-scrolly__dot" data-i={i} />
-            ))}
+      <div class="pickup-outcomes__unfulfilled">
+        <button
+          type="button"
+          class="pickup-outcomes__unfulfilled-head"
+          data-segment="fail"
+          aria-pressed="false"
+        >
+          <span class="pickup-outcomes__bracket" aria-hidden="true"></span>
+          <span class="pickup-outcomes__unfulfilled-value">20 unfulfilled</span>
+        </button>
+        <p class="pickup-outcomes__unfulfilled-note">Of the 20 unfulfilled bookings</p>
+        <div class="pickup-outcomes__unfulfilled-split">
+          <div class="pickup-outcomes__key pickup-outcomes__key--traveller">
+            <span class="pickup-outcomes__tick pickup-outcomes__tick--traveller" aria-hidden="true"></span>
+            <button
+              type="button"
+              class="pickup-outcomes__key-btn"
+              data-segment="traveller"
+              aria-pressed="false"
+            >
+              <span class="pickup-outcomes__key-value">17</span>
+              <span class="pickup-outcomes__key-label">Cancelled by bookers</span>
+            </button>
+          </div>
+          <div class="pickup-outcomes__key pickup-outcomes__key--operator">
+            <span class="pickup-outcomes__tick pickup-outcomes__tick--operator" aria-hidden="true"></span>
+            <button
+              type="button"
+              class="pickup-outcomes__key-btn"
+              data-segment="operator"
+              aria-pressed="false"
+            >
+              <span class="pickup-outcomes__key-value">3</span>
+              <span class="pickup-outcomes__key-label">Denied by operators</span>
+            </button>
           </div>
         </div>
-        <ul class="pickup-numbers-scrolly__legend" aria-hidden="true">
-          <li class="pickup-numbers-scrolly__legend-item">
-            <span class="pickup-numbers-scrolly__legend-dot pickup-numbers-scrolly__legend-dot--ok" />
-            <span class="pickup-numbers-scrolly__legend-body">
-              <span class="pickup-numbers-scrolly__legend-value">80%</span>
-              <span class="pickup-numbers-scrolly__legend-label">Trip happened</span>
-            </span>
-          </li>
-          <li class="pickup-numbers-scrolly__legend-item">
-            <span class="pickup-numbers-scrolly__legend-dot pickup-numbers-scrolly__legend-dot--no" />
-            <span class="pickup-numbers-scrolly__legend-body">
-              <span class="pickup-numbers-scrolly__legend-value">20%</span>
-              <span class="pickup-numbers-scrolly__legend-label">Trip did not happen</span>
-            </span>
-          </li>
-        </ul>
       </div>
     </div>
+
+    <p class="pickup-outcomes__readout" data-pickup-numbers-line>
+      80 fulfilled · 17 cancelled by bookers · 3 denied by operators.
+    </p>
   </div>
-</div>
+</article>
 
 <script>
-  import { mountPickupNumbersScrolly } from './pickup-numbers-scrolly.client.ts';
+  import { mountPickupNumbers } from './pickup-numbers.client.ts';
 
   let unmount = () => {};
 
   function boot() {
     unmount();
-    unmount = mountPickupNumbersScrolly();
+    unmount = mountPickupNumbers();
   }
 
   document.addEventListener('astro:page-load', boot);
@@ -108,310 +113,296 @@ const dots = Array.from({ length: dotCount }, (_, i) => i);
 </script>
 
 <style>
-  .pickup-numbers-scrolly__sr-only {
+  .pickup-outcomes {
+    --outcome-ok: #1b934e;
+    --outcome-traveller: #e7a034;
+    --outcome-operator: #ed665b;
+    display: grid;
+    gap: var(--space-5);
+    width: 100%;
+    max-width: 46rem;
+  }
+
+  html[data-theme='dark'] .pickup-outcomes {
+    --outcome-ok: var(--color-airport-mint);
+    --outcome-traveller: var(--color-orange);
+    --outcome-operator: #ed665b;
+  }
+
+  .pickup-outcomes__sr {
     position: absolute;
     width: 1px;
     height: 1px;
-    padding: 0;
     margin: -1px;
     overflow: hidden;
-    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
     white-space: nowrap;
     border: 0;
   }
 
-  .pickup-numbers-scrolly__static {
+  .pickup-outcomes__intro {
     display: grid;
-    gap: var(--space-6);
-    width: min(100%, 36rem);
-    margin-inline: auto;
+    gap: var(--space-2);
+    max-width: 36rem;
   }
 
-  .pickup-numbers-scrolly {
-    display: none;
+  .pickup-outcomes__kicker {
+    margin: 0;
+    font-family: var(--font-home);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-home-muted);
   }
 
-  .pickup-metrics {
+  .pickup-outcomes__headline {
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .pickup-outcomes__lede {
+    margin: 0;
+    font-family: var(--font-home);
+    font-size: var(--case-body);
+    line-height: 1.55;
+    color: var(--color-home-muted);
+    text-wrap: pretty;
+  }
+
+  .pickup-outcomes__chart {
+    display: grid;
+    gap: var(--space-3);
+    width: 100%;
+  }
+
+  .pickup-outcomes__total {
+    margin: 0;
+    font-family: var(--font-home-display);
+    font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-home-ink);
+  }
+
+  .pickup-outcomes__bar {
+    display: flex;
+    width: 100%;
+    height: clamp(2.5rem, 6vw, 3.25rem);
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--color-home-plate);
+  }
+
+  .pickup-outcomes__seg {
+    margin: 0;
+    padding: 0;
+    border: none;
+    cursor: pointer;
+    transition:
+      filter var(--dur-fast) var(--ease-soft),
+      opacity var(--dur-fast) var(--ease-soft),
+      transform var(--dur-fast) var(--ease-out);
+  }
+
+  .pickup-outcomes__seg--ok {
+    flex: 80 1 0;
+    background: var(--outcome-ok);
+  }
+
+  .pickup-outcomes__seg--traveller {
+    flex: 17 1 0;
+    background: var(--outcome-traveller);
+  }
+
+  .pickup-outcomes__seg--operator {
+    flex: 3 1 0;
+    min-width: 0.35rem;
+    background: var(--outcome-operator);
+  }
+
+  .pickup-outcomes__seg:focus-visible {
+    outline: 2px solid var(--color-home-ink);
+    outline-offset: 2px;
+    z-index: 1;
+  }
+
+  .pickup-outcomes[data-segment='ok'] .pickup-outcomes__seg:not(.pickup-outcomes__seg--ok),
+  .pickup-outcomes[data-segment='fail'] .pickup-outcomes__seg--ok,
+  .pickup-outcomes[data-segment='traveller'] .pickup-outcomes__seg:not(.pickup-outcomes__seg--traveller),
+  .pickup-outcomes[data-segment='operator'] .pickup-outcomes__seg:not(.pickup-outcomes__seg--operator) {
+    opacity: 0.35;
+  }
+
+  .pickup-outcomes[data-segment='ok'] .pickup-outcomes__seg--ok,
+  .pickup-outcomes[data-segment='fail'] .pickup-outcomes__seg--traveller,
+  .pickup-outcomes[data-segment='fail'] .pickup-outcomes__seg--operator,
+  .pickup-outcomes[data-segment='traveller'] .pickup-outcomes__seg--traveller,
+  .pickup-outcomes[data-segment='operator'] .pickup-outcomes__seg--operator {
+    opacity: 1;
+    filter: brightness(1.05);
+  }
+
+  .pickup-outcomes__keys {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+    gap: var(--space-4) var(--space-3);
+    align-items: start;
+    width: 100%;
+  }
+
+  @media (max-width: 639px) {
+    .pickup-outcomes__keys {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .pickup-outcomes__key {
+    display: grid;
+    gap: var(--space-2);
+    justify-items: start;
+  }
+
+  .pickup-outcomes__tick {
+    display: block;
+    width: 2px;
+    height: 1.75rem;
+    border-radius: 1px;
+  }
+
+  .pickup-outcomes__tick--ok {
+    background: var(--outcome-ok);
+  }
+
+  .pickup-outcomes__tick--traveller {
+    background: var(--outcome-traveller);
+  }
+
+  .pickup-outcomes__tick--operator {
+    background: var(--outcome-operator);
+  }
+
+  .pickup-outcomes__key-btn,
+  .pickup-outcomes__unfulfilled-head {
+    margin: 0;
+    padding: var(--space-1) var(--space-2);
+    margin-inline: calc(-1 * var(--space-2));
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    text-align: left;
+    color: inherit;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease-soft),
+      border-color var(--dur-fast) var(--ease-soft);
+  }
+
+  .pickup-outcomes__key-btn:hover,
+  .pickup-outcomes__key-btn:focus-visible,
+  .pickup-outcomes__unfulfilled-head:hover,
+  .pickup-outcomes__unfulfilled-head:focus-visible {
+    background: var(--color-home-plate);
+    border-color: var(--color-home-rule);
+  }
+
+  .pickup-outcomes__key-btn:focus-visible,
+  .pickup-outcomes__unfulfilled-head:focus-visible {
+    outline: 2px solid var(--color-home-ink);
+    outline-offset: 2px;
+  }
+
+  .pickup-outcomes__key-btn[aria-pressed='true'],
+  .pickup-outcomes__unfulfilled-head[aria-pressed='true'] {
+    border-color: var(--color-home-ink);
+    background: var(--color-home-plate);
+  }
+
+  .pickup-outcomes__key-value {
+    display: block;
+    font-family: var(--font-home-display);
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--color-home-ink);
+  }
+
+  .pickup-outcomes__key-label {
+    display: block;
+    margin-top: 0.2rem;
+    font-family: var(--font-home);
+    font-size: 0.875rem;
+    line-height: 1.35;
+    color: var(--color-home-muted);
+  }
+
+  .pickup-outcomes__unfulfilled {
+    display: grid;
+    gap: var(--space-2);
+    position: relative;
+    padding-top: 0.15rem;
+  }
+
+  .pickup-outcomes__unfulfilled-head {
+    display: grid;
+    gap: var(--space-2);
+    position: relative;
+    padding-top: 0.5rem;
+  }
+
+  .pickup-outcomes__bracket {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 0.65rem;
+    border: 1px solid var(--color-home-muted);
+    border-bottom: none;
+    border-radius: 4px 4px 0 0;
+    opacity: 0.55;
+  }
+
+  .pickup-outcomes__unfulfilled-value {
+    font-family: var(--font-home-display);
+    font-size: clamp(1.35rem, 3vw, 1.65rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-home-ink);
+  }
+
+  .pickup-outcomes__unfulfilled-note {
+    margin: 0;
+    font-family: var(--font-home);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--color-home-muted);
+  }
+
+  .pickup-outcomes__unfulfilled-split {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: var(--space-4);
+    gap: var(--space-3);
   }
 
-  @media (min-width: 960px) {
-    .pickup-numbers-scrolly__static {
-      display: none;
-    }
-
-    .pickup-numbers-scrolly {
-      display: block;
-      margin-top: var(--space-5);
-    }
-
-    .pickup-numbers-scrolly__layout {
-      display: grid;
+  @media (max-width: 479px) {
+    .pickup-outcomes__unfulfilled-split {
       grid-template-columns: 1fr;
-      justify-items: center;
-      width: 100%;
-    }
-
-    .pickup-numbers-scrolly__steps {
-      grid-column: 1;
-      grid-row: 1;
-      width: 100%;
-    }
-
-    .pickup-numbers-scrolly__stage {
-      grid-column: 1;
-      grid-row: 1;
-      justify-self: center;
-      width: min(100%, 52rem);
-      z-index: 1;
-      box-sizing: border-box;
-      position: sticky;
-      top: 3rem;
-      height: calc(100dvh - 3rem);
-      padding-block: var(--space-6);
-      padding-inline: var(--space-2);
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: clamp(1.75rem, 4.5vw, 3.5rem);
-      align-items: center;
-      pointer-events: none;
-    }
-
-    .pickup-numbers-scrolly[data-reduced] .pickup-numbers-scrolly__stage {
-      position: relative;
-      top: auto;
-      height: auto;
-      padding-block: 0;
-    }
-
-    .pickup-numbers-scrolly__step {
-      min-height: 78vh;
-    }
-
-    .pickup-numbers-scrolly__step:first-child {
-      min-height: 72vh;
-    }
-
-    .pickup-numbers-scrolly__step:last-child {
-      min-height: 65vh;
-    }
-
-    .pickup-numbers-scrolly[data-reduced] .pickup-numbers-scrolly__step {
-      min-height: auto;
-    }
-
-    .pickup-numbers-scrolly[data-reduced] .pickup-numbers-scrolly__step:first-child,
-    .pickup-numbers-scrolly[data-reduced] .pickup-numbers-scrolly__step:last-child {
-      min-height: auto;
-    }
-
-    .pickup-numbers-scrolly__copy {
-      display: grid;
-      gap: var(--space-3);
-      align-content: center;
-      justify-self: end;
-      width: 100%;
-      max-width: 16rem;
-      min-height: 8rem;
-    }
-
-    .pickup-numbers-scrolly__line {
-      margin: 0;
-      max-width: 18ch;
-      font-family: var(--font-home-display);
-      font-size: clamp(1.85rem, 3.2vw, 3rem);
-      font-weight: 400;
-      letter-spacing: -0.025em;
-      line-height: 1.12;
-      color: color-mix(in srgb, var(--color-home-ink) 42%, transparent);
-      text-wrap: balance;
-      opacity: 0;
-      max-height: 0;
-      overflow: hidden;
-      transition:
-        opacity var(--dur-med) var(--ease-soft),
-        max-height var(--dur-med) var(--ease-soft),
-        color var(--dur-fast) var(--ease-soft);
-    }
-
-    .pickup-numbers-scrolly__line--sub {
-      font-size: clamp(1.45rem, 2.4vw, 2.1rem);
-    }
-
-    .pickup-numbers-scrolly[data-active-step='1'] .pickup-numbers-scrolly__line[data-line='1'],
-    .pickup-numbers-scrolly[data-active-step='2'] .pickup-numbers-scrolly__line[data-line='1'],
-    .pickup-numbers-scrolly[data-active-step='2'] .pickup-numbers-scrolly__line[data-line='2'],
-    .pickup-numbers-scrolly[data-active-step='3'] .pickup-numbers-scrolly__line[data-line='1'],
-    .pickup-numbers-scrolly[data-active-step='3'] .pickup-numbers-scrolly__line[data-line='2'],
-    .pickup-numbers-scrolly[data-active-step='3'] .pickup-numbers-scrolly__line[data-line='3'],
-    .pickup-numbers-scrolly[data-active-step='4'] .pickup-numbers-scrolly__line[data-line='1'],
-    .pickup-numbers-scrolly[data-active-step='4'] .pickup-numbers-scrolly__line[data-line='2'],
-    .pickup-numbers-scrolly[data-active-step='4'] .pickup-numbers-scrolly__line[data-line='3'],
-    .pickup-numbers-scrolly[data-active-step='4'] .pickup-numbers-scrolly__line[data-line='4'],
-    .pickup-numbers-scrolly[data-active-step='4'] .pickup-numbers-scrolly__line[data-line='5'] {
-      opacity: 1;
-      max-height: 8rem;
-    }
-
-    .pickup-numbers-scrolly[data-active-step='2'] .pickup-numbers-scrolly__line[data-line='1'],
-    .pickup-numbers-scrolly[data-active-step='3'] .pickup-numbers-scrolly__line[data-line='1'],
-    .pickup-numbers-scrolly[data-active-step='3'] .pickup-numbers-scrolly__line[data-line='2'],
-    .pickup-numbers-scrolly[data-active-step='4'] .pickup-numbers-scrolly__line[data-line='1'],
-    .pickup-numbers-scrolly[data-active-step='4'] .pickup-numbers-scrolly__line[data-line='2'],
-    .pickup-numbers-scrolly[data-active-step='4'] .pickup-numbers-scrolly__line[data-line='3'],
-    .pickup-numbers-scrolly[data-active-step='4'] .pickup-numbers-scrolly__line[data-line='5'] {
-      color: color-mix(in srgb, var(--color-home-ink) 48%, transparent);
-    }
-
-    .pickup-numbers-scrolly[data-active-step='1'] .pickup-numbers-scrolly__line[data-line='1'],
-    .pickup-numbers-scrolly[data-active-step='2'] .pickup-numbers-scrolly__line[data-line='2'],
-    .pickup-numbers-scrolly[data-active-step='3'] .pickup-numbers-scrolly__line[data-line='3'],
-    .pickup-numbers-scrolly[data-active-step='4'] .pickup-numbers-scrolly__line[data-line='4'] {
-      color: var(--color-home-ink);
-    }
-
-    .pickup-numbers-scrolly__emph {
-      font-weight: 400;
-      color: var(--color-home-ink);
-    }
-
-    .pickup-numbers-scrolly__viz {
-      display: grid;
-      gap: var(--space-4);
-      justify-self: center;
-      width: min(100%, 18.5rem);
-    }
-
-    .pickup-numbers-scrolly__grid-wrap {
-      position: relative;
-      width: 100%;
-    }
-
-    .pickup-numbers-scrolly__legend {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--space-3);
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      opacity: 0;
-      transition: opacity var(--dur-med) var(--ease-soft);
-    }
-
-    .pickup-numbers-scrolly[data-active-step='2'] .pickup-numbers-scrolly__legend,
-    .pickup-numbers-scrolly[data-active-step='3'] .pickup-numbers-scrolly__legend,
-    .pickup-numbers-scrolly[data-active-step='4'] .pickup-numbers-scrolly__legend {
-      opacity: 1;
-    }
-
-    .pickup-numbers-scrolly__legend-item {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 0.5rem;
-      align-items: start;
-    }
-
-    .pickup-numbers-scrolly__legend-dot {
-      width: 0.65rem;
-      height: 0.65rem;
-      margin-top: 0.35rem;
-      border-radius: 50%;
-    }
-
-    .pickup-numbers-scrolly__legend-dot--ok {
-      background: var(--color-airport-mint);
-    }
-
-    .pickup-numbers-scrolly__legend-dot--no {
-      background: color-mix(in srgb, var(--color-home-ink) 72%, var(--color-home-plate));
-    }
-
-    .pickup-numbers-scrolly__legend-body {
-      display: grid;
-      gap: 0.15rem;
-    }
-
-    .pickup-numbers-scrolly__legend-value {
-      font-family: var(--font-home-display);
-      font-size: clamp(1.5rem, 2.5vw, 2rem);
-      line-height: 1;
-      letter-spacing: -0.03em;
-      color: var(--color-home-ink);
-    }
-
-    .pickup-numbers-scrolly__legend-label {
-      font-size: 0.8125rem;
-      line-height: 1.35;
-      color: var(--color-home-muted);
-    }
-
-    .pickup-numbers-scrolly__band {
-      position: absolute;
-      left: -0.35rem;
-      right: -0.35rem;
-      bottom: 0;
-      height: 20%;
-      border-radius: 4px;
-      background: var(--color-home-plate);
-      border: 1px solid color-mix(in srgb, var(--color-home-ink) 12%, transparent);
-      opacity: 0;
-      transition: opacity var(--dur-med) var(--ease-soft);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .pickup-numbers-scrolly[data-active-step='3'] .pickup-numbers-scrolly__band,
-    .pickup-numbers-scrolly[data-active-step='4'] .pickup-numbers-scrolly__band {
-      opacity: 1;
-    }
-
-    .pickup-numbers-scrolly__grid {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: repeat(10, 1fr);
-      gap: clamp(4px, 0.65vw, 8px);
-      aspect-ratio: 1;
-    }
-
-    .pickup-numbers-scrolly__dot {
-      display: block;
-      width: 100%;
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: var(--color-home-rule);
-      transition: background-color var(--dur-fast) var(--ease-soft);
-    }
-
-    .pickup-numbers-scrolly[data-active-step='2'] .pickup-numbers-scrolly__dot:nth-child(-n + 80),
-    .pickup-numbers-scrolly[data-active-step='3'] .pickup-numbers-scrolly__dot:nth-child(-n + 80),
-    .pickup-numbers-scrolly[data-active-step='4'] .pickup-numbers-scrolly__dot:nth-child(-n + 80) {
-      background: var(--color-airport-mint);
-    }
-
-    .pickup-numbers-scrolly[data-active-step='2'] .pickup-numbers-scrolly__dot:nth-child(n + 81),
-    .pickup-numbers-scrolly[data-active-step='3'] .pickup-numbers-scrolly__dot:nth-child(n + 81):nth-child(-n + 100) {
-      background: color-mix(in srgb, var(--color-home-ink) 72%, var(--color-home-plate));
-    }
-
-    .pickup-numbers-scrolly[data-active-step='4'] .pickup-numbers-scrolly__dot:nth-child(n + 81):nth-child(-n + 97) {
-      background: var(--color-orange);
-    }
-
-    .pickup-numbers-scrolly[data-active-step='4'] .pickup-numbers-scrolly__dot:nth-child(n + 98) {
-      background: var(--color-home-ink);
     }
   }
 
-  @media print {
-    .pickup-numbers-scrolly {
-      display: none;
-    }
+  .pickup-outcomes__readout {
+    margin: var(--space-2) 0 0;
+    font-family: var(--font-home);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--color-home-muted);
+    min-height: 1.25rem;
+  }
 
-    .pickup-numbers-scrolly__static {
-      display: grid;
+  @media (prefers-reduced-motion: reduce) {
+    .pickup-outcomes__seg {
+      transition: opacity var(--dur-fast) var(--ease-soft);
     }
   }
 </style>

@@ -59,7 +59,7 @@ MakeMyTrip **already knew flight times**. I helped tie the cab to **when you lan
 | 3 | `numbers` | Most trips work. When they don’t, people often cancel themselves. |
 | 4 | `open` | The flight can move. The cab time could not. (+ Four times that goes wrong) |
 | 5 | `move` | We already track the flight. |
-| 6 | `touchpoint` | Where to ask for the flight |
+| 6 | `touchpoint` | Decision #1 — where to collect flight |
 | 7 | `on-booking` | Highlight Flight Tracked Cab on the listing |
 | 8 | `flight-info` | Flight info collection |
 | 9 | `post-booking` | Post booking experience |
@@ -137,18 +137,26 @@ Assets: `src/assets/projects/airport-pickups/flow-01` … `flow-12`.
 
 ### Numbers — `numbers`
 
-**Scroll line:** Most airport cabs happen. Of the rest, travellers cancel more than the operator says no.
+**Kicker:** Booking outcomes
 
-**On page:**
+**H2:** 80 in 100 bookings are fulfilled.
 
-**All airport cab bookings**
+**Lede:** The remaining 20 are cancelled by bookers or denied by operators.
+
+**Layout:** Segmented bar (80 / 17 / 3) with callout keys and bracket for 20 unfulfilled. Hover or focus on bar segments or labels updates the total readout and readout line.
+
+**Scroll line:** Most trips happen. Of the rest, travellers cancel more than ops says no.
+
+**On page (metrics):**
 
 | Value | Label |
 |------:|-------|
-| 80% | Trip happened |
-| 20% | Trip did not happen |
+| 80 | Fulfilled |
+| 20 | Unfulfilled (bracket) |
+| 17 | Cancelled by bookers |
+| 3 | Denied by operators |
 
-**Of the 20% that did not happen**
+**Legacy 85/15 framing (of the 20%):**
 
 | Value | Label |
 |------:|-------|
@@ -159,26 +167,21 @@ Assets: `src/assets/projects/airport-pickups/flow-01` … `flow-12`.
 
 ---
 
-### Problem — `open` (includes former `situations`)
+### Why cancel — `open` (follow-up after `numbers`)
 
-**H2:** The flight can move. The cab time could not.
+**Eyebrow:** Exploring the 17 booker cancellations
 
-**Body:**
+**H2:** Flight times change. Cab pickup times stay fixed.
 
-You book a cab for a set time. The flight lands on its own schedule.
+**Lede + tag:** Timing mismatch · **Working hypothesis**
 
-When those two don’t match, people cancel, wait, or the driver cancels.
+**Timeline:** Shared axis 2:00–3:30 PM — flight delay illustration, cab fixed at 2:30, amber gap to 3:00, bracket copy. Caption: illustrative scenario.
 
-**H3:** Four times that goes wrong
+**Consequences:** One mismatch — early / late / “now” (three columns).
 
-**Scroll line:** Flight moves; cab time stayed—four splits and what people do.
+**Scroll line:** Working hypothesis—fixed pickup vs moving flight, three ways it breaks.
 
-| # | What happens | What people do |
-|---|--------------|----------------|
-| 01 | Flight late before takeoff | Cancel or change the booking |
-| 02 | Land early | Wait or cancel |
-| 03 | Late in the air | Driver may cancel |
-| 04 | Booked for “now” | Keep waiting |
+**Do not** imply all 17 cancellations were timing-only or repeat the 85% split as proof.
 
 ---
 
@@ -208,13 +211,11 @@ The cab no longer only listens to the time you picked at checkout. It listens to
 
 **Working draft (full diagram + Mermaid):** `airport-pickups-flight-touchpoint.content.md`
 
-**H2:** Where to ask for the flight
+**H2:** Where should we collect flight details? (in `FlightTouchpointFlow.astro`)
 
-**Body:** Search has to work for airport pickup and airport drop. Only pickup needs a flight. A field on landing would burden every drop and fight the pickup-time control. We asked on review, once they chose a cab that waits on landing.
+**Figure (Figma `130:39784`):** Eyebrow + context box, journey with review highlighted, three options (C chosen on dark card), takeaway “Collect at review.”
 
-**Scroll line:** Landing would burden every trip—review fits pickup-only.
-
-**Figure:** `FlightTouchpointFlow.astro` — one chart: baseline spine, drop vs pickup, landing (A) vs review (B), review shipped.
+**Scroll line:** Collect at review—less input before the list, later in the funnel.
 
 ---
 
@@ -315,10 +316,10 @@ On a wide screen you can type the flight or confirm one we already found.
 |------|------|
 | `pickups` | The cab had a time. The flight did not. |
 | `flow` | Before, review never moved cab time with the flight. |
-| `numbers` | Most cabs happen. When they don’t, travellers cancel more than ops says no. |
-| `open` | Flight moves; cab time stayed—four splits and what people do. |
+| `numbers` | Most trips happen. Of the rest, travellers cancel more than ops. |
+| `open` | Working hypothesis—fixed pickup vs moving flight, three ways it breaks. |
 | `move` | We already tracked flights—I tied the cab to landing. |
-| `touchpoint` | Landing would burden every trip—review fits pickup-only. |
+| `touchpoint` | Collect at review—less input before the list, later in the funnel. |
 | `on-booking` | USP on the list—not one row. Info sets up review. |
 | `flight-info` | Type, find, or add the flight we already know. |
 | `post-booking` | After pay, pickup follows the flight—not the clock. |

@@ -227,15 +227,15 @@ const single = screens.length === 1 ? screens[0] : null;
 <style>
   .screen-rail-wrap {
     position: relative;
-    width: min(calc(var(--case-shell) - 192px), calc(100vw - 96px));
+    width: 100%;
+    max-width: min(calc(var(--case-shell) - 192px), calc(100vw - 96px));
     margin-top: var(--space-5);
-    margin-inline: calc((100% - min(calc(var(--case-shell) - 192px), calc(100vw - 96px))) / 2);
+    margin-inline: 0;
   }
 
   .screen-rail {
     display: flex;
     justify-content: flex-start;
-    justify-content: safe center;
     gap: 20px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
